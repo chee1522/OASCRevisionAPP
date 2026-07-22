@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIOT Revision — Cranwell Officer Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#101c30;
+    --navy-2:#182741;
+    --slate:#3a5a78;
+    --paper:#eee7d8;
+    --paper-dim:#d9d0ba;
+    --ink:#1b1f27;
+    --red:#b3272d;
+    --brass:#b08d57;
+    --green:#4d7a5b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--navy);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(58,90,120,0.35), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(20,30,50,0.6), transparent 60%);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px;}
+
+  header{
+    border-bottom:1px solid rgba(238,231,216,0.2);
+    padding-bottom:18px;
+    margin-bottom:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .brand-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--brass);
+    text-transform:uppercase;
+  }
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    letter-spacing:.02em;
+    margin:2px 0 0;
+    text-transform:uppercase;
+  }
+  .subtitle{
+    font-size:13px;
+    color:var(--paper-dim);
+    margin-top:4px;
+    max-width:560px;
+  }
+  .callsign{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-align:right;
+    color:var(--paper-dim);
+    line-height:1.6;
+  }
+  .callsign b{color:var(--brass);}
+
+  .strip-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--paper-dim);
+    letter-spacing:.08em;
+    margin-bottom:6px;
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+  }
+  .strip{
+    display:flex;
+    gap:2px;
+    margin-bottom:26px;
+    border:1px solid rgba(238,231,216,0.2);
+    padding:10px;
+    background:rgba(16,28,48,0.4);
+    flex-wrap:wrap;
+  }
+  .strip-week{
+    flex:1 1 3%;
+    min-width:16px;
+    height:22px;
+    background:rgba(238,231,216,0.08);
+    cursor:pointer;
+    transition:background .1s;
+  }
+  .strip-week.m0{background:rgba(176,141,87,0.25);}
+  .strip-week.m1{background:rgba(58,90,120,0.35);}
+  .strip-week.m2{background:rgba(77,122,91,0.3);}
+  .strip-week.m3{background:rgba(179,39,45,0.25);}
+  .strip-week:hover, .strip-week.selected{outline:2px solid var(--brass);background:var(--brass)!important;}
+
+  nav{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+  .tab{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-size:13.5px;
+    padding:9px 15px;
+    background:transparent;
+    border:1px solid rgba(238,231,216,0.25);
+    color:var(--paper-dim);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{border-color:var(--brass);color:var(--paper);}
+  .tab.active{background:var(--brass);border-color:var(--brass);color:var(--navy);font-weight:600;}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:5px 10px;
+    border:1px solid rgba(238,231,216,0.2);
+    color:var(--paper-dim);
+    cursor:pointer;
+    background:rgba(238,231,216,0.03);
+  }
+  .chip.active{background:var(--slate);color:var(--paper);border-color:var(--slate);}
+
+  section.view{display:none;}
+  section.view.active{display:block;}
+
+  /* FLASHCARD */
+  .card-stage{display:flex;flex-direction:column;align-items:center;gap:16px;}
+  .card-counter{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-dim);letter-spacing:.1em;}
+  .flashcard{
+    width:100%;max-width:640px;min-height:260px;
+    background:var(--paper);color:var(--ink);
+    border:1px solid rgba(0,0,0,0.15);
+    padding:34px 30px;display:flex;flex-direction:column;justify-content:center;
+    cursor:pointer;position:relative;
+    box-shadow:0 18px 40px rgba(0,0,0,0.35);
+  }
+  .flashcard .tag{position:absolute;top:14px;left:16px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--slate);text-transform:uppercase;}
+  .flashcard .face-label{position:absolute;top:14px;right:16px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--paper-dim);background:var(--navy);padding:3px 8px;letter-spacing:.08em;}
+  .flashcard .content{font-family:'Oswald',sans-serif;font-size:20px;line-height:1.4;font-weight:500;}
+  .flashcard.answer .content{font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:400;line-height:1.55;}
+  .card-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .btn{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:13px;padding:10px 16px;border:1px solid rgba(238,231,216,0.3);background:transparent;color:var(--paper);cursor:pointer;}
+  .btn:hover{border-color:var(--paper);}
+  .btn.primary{background:var(--brass);border-color:var(--brass);color:var(--navy);font-weight:600;}
+  .btn.red{background:transparent;border-color:var(--red);color:#f0b0b0;}
+  .btn.red:hover{background:var(--red);color:var(--paper);}
+  .btn.green{background:transparent;border-color:var(--green);color:#b7d6c1;}
+  .btn.green:hover{background:var(--green);color:var(--paper);}
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+  .mastery-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-dim);}
+
+  /* QUIZ */
+  .gauge-wrap{display:flex;justify-content:center;margin-bottom:18px;}
+  .quiz-q{font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;margin-bottom:18px;line-height:1.4;}
+  .options{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;}
+  .option{text-align:left;font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;padding:13px 16px;border:1px solid rgba(238,231,216,0.25);background:rgba(238,231,216,0.04);color:var(--paper);cursor:pointer;}
+  .option:hover{border-color:var(--brass);}
+  .option.correct{background:var(--green);border-color:var(--green);color:#fff;}
+  .option.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+  .option.disabledopt{cursor:default;}
+  .quiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;max-width:640px;margin-left:auto;margin-right:auto;}
+  .quiz-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* REFERENCE / GENERIC ENTRY */
+  .ref-entry{border-left:2px solid var(--brass);padding:6px 0 6px 14px;margin-bottom:14px;}
+  .ref-entry h4{font-family:'Oswald',sans-serif;margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:var(--brass);}
+  .ref-entry p{margin:0;font-size:13.5px;line-height:1.55;color:var(--paper-dim);}
+  .empty-msg{text-align:center;padding:40px 20px;color:var(--paper-dim);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+
+  /* TIMELINE */
+  .module-heading{
+    font-family:'Oswald',sans-serif;
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--navy);
+    background:var(--brass);
+    display:inline-block;
+    padding:4px 10px;
+    margin:22px 0 10px;
+  }
+  .module-heading:first-child{margin-top:0;}
+  .week-card{
+    border:1px solid rgba(238,231,216,0.18);
+    background:rgba(238,231,216,0.03);
+    padding:14px 16px;
+    margin-bottom:10px;
+    display:flex;
+    gap:14px;
+    cursor:pointer;
+  }
+  .week-card:hover{border-color:var(--brass);}
+  .week-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:20px;
+    color:var(--brass);
+    min-width:52px;
+    font-weight:600;
+  }
+  .week-num span{display:block;font-size:9px;color:var(--paper-dim);font-weight:400;letter-spacing:.1em;}
+  .week-body h4{margin:0 0 4px;font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.02em;}
+  .week-body p{margin:0;font-size:13.5px;line-height:1.55;color:var(--paper-dim);display:none;}
+  .week-card.open .week-body p{display:block;}
+  .week-body .short{font-size:12.5px;color:var(--paper-dim);margin-top:2px;}
+  .week-card.open .week-body .short{display:none;}
+
+  /* EXERCISE / OPS CARDS */
+  .ex-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+  .ex-card{border:1px solid rgba(238,231,216,0.18);background:rgba(238,231,216,0.03);padding:16px;}
+  .ex-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .ex-head h4{margin:0;font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.02em;color:var(--paper);}
+  .ex-meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--brass);letter-spacing:.06em;text-transform:uppercase;}
+  .ex-card p{margin:0 0 6px;font-size:13.5px;line-height:1.55;color:var(--paper-dim);}
+  .ex-card p:last-child{margin-bottom:0;}
+  .ex-card .label{color:var(--paper);font-weight:600;}
+
+  /* PIPELINES / STEPPER */
+  .stepper{border-left:2px solid var(--brass);margin-left:8px;}
+  .step{position:relative;padding:2px 0 22px 26px;}
+  .step:before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--brass);border:2px solid var(--navy);}
+  .step h4{margin:0 0 4px;font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.02em;}
+  .step .meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);margin-bottom:4px;}
+  .step p{margin:0;font-size:13.5px;line-height:1.5;color:var(--paper-dim);}
+
+  /* AIRCRAFT TABLE */
+  .force-heading{
+    font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--brass);border-bottom:1px solid rgba(238,231,216,0.2);padding-bottom:6px;margin:24px 0 12px;
+  }
+  .force-heading:first-child{margin-top:0;}
+  .aircraft-card{border:1px solid rgba(238,231,216,0.18);background:rgba(238,231,216,0.03);padding:14px 16px;margin-bottom:10px;}
+  .aircraft-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline;}
+  .aircraft-head h4{margin:0;font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;}
+  .aircraft-qty{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass);}
+  .aircraft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;font-size:12.5px;}
+  .aircraft-grid div span{display:block;color:var(--paper-dim);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;}
+
+  .subnav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .subtab{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    padding:7px 13px;border:1px solid rgba(238,231,216,0.25);background:transparent;color:var(--paper-dim);cursor:pointer;
+  }
+  .subtab.active{background:var(--slate);border-color:var(--slate);color:var(--paper);}
+
+  footer{margin-top:50px;padding-top:16px;border-top:1px solid rgba(238,231,216,0.15);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-dim);text-align:center;}
+
+  @media(max-width:560px){
+    .callsign{text-align:left;}
+    header{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand-eyebrow">RAF College Cranwell · Officer Training</div>
+      <h1>MIOT Revision</h1>
+      <div class="subtitle">Flashcards, self-test, week-by-week timeline, exercises, training pipelines and an aircraft/bases reference — built from the OASC preparation notes.</div>
+    </div>
+    <div class="callsign">STATUS: <b>ACTIVE</b><br>SOURCE: OASC Notes<br>MODE: <span id="modeReadout">FLASHCARD</span></div>
+  </header>
+
+  <div class="strip-label"><span>MIOT COURSE TIMELINE — click a week</span><span>24 WEEKS</span></div>
+  <div class="strip" id="weekStrip"></div>
+
+  <nav>
+    <button class="tab active" data-view="flash">Flashcards</button>
+    <button class="tab" data-view="quiz">Quiz</button>
+    <button class="tab" data-view="timeline">MIOT Timeline</button>
+    <button class="tab" data-view="exercises">Exercises &amp; Ops</button>
+    <button class="tab" data-view="pipelines">Phase 2/3 Pipelines</button>
+    <button class="tab" data-view="aircraft">Aircraft &amp; Bases</button>
+    <button class="tab" data-view="airpower">Air Power &amp; Role</button>
+    <button class="tab" data-view="ref">Reference</button>
+  </nav>
+
+  <div class="chips" id="chipRow"></div>
+
+  <!-- FLASHCARDS -->
+  <section class="view active" id="view-flash">
+    <div class="card-stage">
+      <div class="card-counter" id="flashCounter">CARD 1 / 1</div>
+      <div class="flashcard" id="flashcard">
+        <span class="tag" id="flashTag">—</span>
+        <span class="face-label" id="flashFace">QUESTION</span>
+        <div class="content" id="flashContent">Loading…</div>
+      </div>
+      <div class="mastery-note" id="masteryNote"></div>
+      <div class="card-controls">
+        <button class="btn" id="prevBtn">◂ Prev</button>
+        <button class="btn primary" id="flipBtn">Flip</button>
+        <button class="btn" id="nextBtn">Next ▸</button>
+      </div>
+      <div class="card-controls">
+        <button class="btn red" id="reviewBtn">Needs Review</button>
+        <button class="btn green" id="knowBtn">Know It</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="gauge-wrap">
+      <svg width="180" height="110" viewBox="0 0 180 110">
+        <path d="M15,100 A75,75 0 0,1 165,100" fill="none" stroke="rgba(238,231,216,0.15)" stroke-width="10"/>
+        <path id="gaugeArc" d="M15,100 A75,75 0 0,1 165,100" fill="none" stroke="var(--brass)" stroke-width="10" stroke-dasharray="235" stroke-dashoffset="235"/>
+        <text x="90" y="85" text-anchor="middle" fill="#eee7d8" font-family="IBM Plex Mono" font-size="26" font-weight="600" id="gaugeText">0%</text>
+        <text x="90" y="100" text-anchor="middle" fill="#d9d0ba" font-family="IBM Plex Mono" font-size="9" letter-spacing="1">SCORE</text>
+      </svg>
+    </div>
+    <div class="quiz-tag" id="quizTag" style="text-align:center;margin-bottom:6px;">—</div>
+    <div class="quiz-q" id="quizQ" style="text-align:center;"></div>
+    <div class="options" id="quizOptions"></div>
+    <div class="quiz-footer">
+      <span class="mastery-note" id="quizProgress">Q 1 / 1</span>
+      <button class="btn primary" id="quizNextBtn">Next Question ▸</button>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="view" id="view-timeline">
+    <div id="timelineList"></div>
+  </section>
+
+  <!-- EXERCISES & OPS -->
+  <section class="view" id="view-exercises">
+    <div class="subnav" id="exSubnav">
+      <button class="subtab active" data-sub="course">MIOT Exercises (in-course)</button>
+      <button class="subtab" data-sub="ops">RAF Operations &amp; Standing Tasks</button>
+      <button class="subtab" data-sub="nato">NATO Missions</button>
+      <button class="subtab" data-sub="intl">International Exercises</button>
+    </div>
+    <div id="exList" class="ex-grid"></div>
+  </section>
+
+  <!-- PIPELINES -->
+  <section class="view" id="view-pipelines">
+    <div class="subnav" id="pipeSubnav"></div>
+    <div id="pipeList"></div>
+  </section>
+
+  <!-- AIRCRAFT & BASES -->
+  <section class="view" id="view-aircraft">
+    <div class="subnav" id="acSubnav">
+      <button class="subtab active" data-sub="aircraft">Front-Line Aircraft</button>
+      <button class="subtab" data-sub="training">Training Aircraft</button>
+      <button class="subtab" data-sub="bases">RAF Stations</button>
+    </div>
+    <div id="acList"></div>
+  </section>
+
+  <!-- AIR POWER & ROLE -->
+  <section class="view" id="view-airpower">
+    <div class="subnav" id="apSubnav">
+      <button class="subtab active" data-sub="characteristics">Core Characteristics</button>
+      <button class="subtab" data-sub="limitations">Limitations</button>
+      <button class="subtab" data-sub="roles">Roles of Air Power</button>
+      <button class="subtab" data-sub="raf">Role of the RAF</button>
+    </div>
+    <div id="apList" class="ex-grid"></div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="view" id="view-ref">
+    <div id="refList"></div>
+  </section>
+
+  <footer>MIOT REVISION TOOL — flashcard progress stored to your account only, not shared. Content drawn from OASC preparation notes.</footer>
+</div>
+
+<script>
+/* ======================================================================
+   DATA
+====================================================================== */
+const CATS = {
+  miot: "MIOT Structure",
+  msm: "Military Skills Module",
+  clm1: "CLM1 (Dev1)",
+  clm2: "CLM2 (Dev2)",
+  consol: "Consolidation",
+  p2ground: "Phase 2: Ground & Medical",
+  p2fly: "Phase 2: Flying Pipelines",
+  p3: "Phase 3: OCU & Aircraft",
+  stations: "RAF Stations",
+  nato: "NATO",
+  ops: "RAF Operations & Exercises",
+  air: "JDP 0-30 Air Power",
+  exercise: "The 7 Major Exercises",
+  aircraft: "RAF Aircraft",
+  role: "Role of the RAF"
+};
+
+const CARDS = [
+ {c:"miot",q:"How long is MIOT and how is it structured?",a:"24 weeks, made up of four 6-week blocks: Military Skills Module (MSM), CLM1 (Dev1), CLM2 (Dev2), and Consolidation."},
+ {c:"miot",q:"Who skips the Military Skills Module (MSM)?",a:"Currently serving personnel, as it's already covered in their basic training."},
+ {c:"miot",q:"What changes at the start of CLM2?",a:"Officer cadets move from 2-person rooms in barracks (wearing greens/No.3s) to single-occupancy rooms in CHOM, wearing blues (No.2s)."},
+ {c:"miot",q:"Name the 7 major exercises of MIOT.",a:"Phoenix Edge, Eagle's Edge, Dynamic Edge, Commander's Edge, First Week, Highland Edge, Astra Edge."},
+ {c:"miot",q:"What are the course's core themes?",a:"Knowing yourself, knowing others, educational philosophy, building small teams, physical/mental/spiritual resilience, and understanding conflict."},
+ {c:"miot",q:"What breaks are built into the course?",a:"A 1-week 'break' between each module (inter-squadron sports, force development, remedial training, possible long weekend), plus block leave in Easter, summer and Christmas."},
+ {c:"msm",q:"What happens in MSM Week 1?",a:"Arrival, attestation, kitting, fitness test, initial briefs (human factors, health & safety, fire safety), PT, GSK, initial drill, RISE, kit prep and first inspection."},
+ {c:"msm",q:"What is covered in MSM Week 2?",a:"First aid studied in sections including practicals and combat first aid; drill and first aid are tested; daily PT/GSK continues with cardio, circuits and battle PT (tyres, jerry cans, stretchers)."},
+ {c:"msm",q:"What is covered in MSM Week 3?",a:"CBRN (Chemical, Biological, Radiological, Nuclear) lessons, initial exposure and testing."},
+ {c:"msm",q:"What weapon training happens in MSM Week 4?",a:"L85 IWT (Individual Weapon Training) and WHT (Weapon Handling Test), plus PT and GSK."},
+ {c:"msm",q:"What is trained in MSM Week 5?",a:"Deliberate Close Combat Training (DCCT), plus live fire training and testing."},
+ {c:"msm",q:"Describe Exercise Phoenix Edge.",a:"MSM Week 6: a 3-day exercise in a simulated environment on an airfield, validating force protection skills — skill at arms, CBRN, fieldcraft, drills and first aid, individual fieldcraft (target indication, reaction to effective fire), minor tactics for patrols under fire, ending with rotating battle exercise scenarios."},
+ {c:"msm",q:"What else happens at the end of MSM Week 6?",a:"A practice dining-in night, the RAF Fitness Test (RAFFT), and GSK/other exams."},
+ {c:"clm1",q:"What is the guiding idea of CLM1?",a:"\"Lead yourself to lead others\" — understanding and assessing yourself so you can refine a personal leadership style alongside all other leadership styles."},
+ {c:"clm1",q:"What happens in CLM1 Week 1?",a:"Arrival of currently-serving personnel; introduction to CLM and line management; goal setting, briefing, decision making, problem management; mission command and planning fundamentals (continues into week 2)."},
+ {c:"clm1",q:"What is PLE1 and when does it happen?",a:"Personal Leadership Exercise 1, in CLM1 Week 2 — a field setting giving the first experience of leading teams under pressure (decision making, communication, teamwork)."},
+ {c:"clm1",q:"What is Exercise Dynamic Edge?",a:"CLM1 Week 3: a 3-day field exercise acting as a rehearsal for Eagle's Edge, testing CLM skills and application of leadership theory in commanding small teams."},
+ {c:"clm1",q:"What happens in CLM1 Week 4?",a:"Further planning and orders framework, plus performance feedback."},
+ {c:"clm1",q:"Describe Exercise Eagle's Edge.",a:"CLM1 Week 5: a 6-day CLM exercise (an intensified Dynamic Edge) in a changing hostile environment, supported by Chinooks from 18 Sqn Odiham and JTACs from Coningsby Air-Land Integration Cell; debriefs are staff-facilitated but student-conducted."},
+ {c:"clm1",q:"What happens in CLM1 Week 6?",a:"Welfare and line management lessons, performance feedback, and a mid-module review."},
+ {c:"clm1",q:"Who delivers Air and Space Power (A&SP) studies?",a:"Instructors from the Portsmouth University Military Education Team."},
+ {c:"clm2",q:"Where does Week 1 of CLM2 take place?",a:"Robson Resilience Centre (RRC) Crickhowell — Adventure Training in the Brecon Beacons, building leadership, teamwork, fitness and providing a break from routine."},
+ {c:"clm2",q:"What happens in CLM2 Week 2?",a:"Problem management, Command and Air Functions 1-9 (branches and holds), and sword drill is introduced."},
+ {c:"clm2",q:"What is the CLM2 'carousel'?",a:"From Weeks 3–5, the course splits into thirds and rotates between: Line Management, Welfare/Care in Leadership, and Foundational Air Command and Control (FAC2)."},
+ {c:"clm2",q:"What is covered in the Line Management week?",a:"Responsibilities, report writing, discipline, military law, ethical decision-making, interview techniques, and service writing/verbal skills."},
+ {c:"clm2",q:"What is covered in the Welfare/Care in Leadership week?",a:"Delivered by padres — stress management, conflict management, mental health and wellbeing."},
+ {c:"clm2",q:"What is covered in the FAC2 week?",a:"Foundational Air Command and Control — an operational and strategic planning week."},
+ {c:"clm2",q:"Describe Exercise Commander's Edge.",a:"CLM2 Week 6: a 4-day exercise simulating work in an HQ (rather than the field), applying Air Command & Control (AC2), with roles such as intelligence and operations, plus performance feedback."},
+ {c:"consol",q:"What happens in Exercise First Week?",a:"Consolidation Week 1: an office management simulator of a first week on a hold/first posting, typically including a welfare or discipline case — the culmination of CLM1, welfare and line management training."},
+ {c:"consol",q:"Describe Exercise Highland Edge.",a:"Consolidation Week 2, at RRC Grantown-on-Spey in the Scottish Highlands — a week-long Adventure Training detachment with a 2.5-day leadership exercise, culminating PT and CLM1."},
+ {c:"consol",q:"What is Exercise Astra Edge?",a:"Consolidation Week 3: an AC2-based exercise in a deployed scenario (HQ on an expeditionary air wing), an extended version of Commander's Edge, culminating planning and AC2 training."},
+ {c:"consol",q:"What happens in Consolidation Week 4?",a:"A&SP and Effective Comms Verbal Presentation (VIVA format), a point brief and oral exam, culminating A&SP lessons and defence writing, plus other written exams."},
+ {c:"consol",q:"What is 'THE TELL'?",a:"In Consolidation Week 5, after the ultimate challenge battle PT session and final staff assessments, cadets are told whether they've passed MIOT, or whether remedial training / re-flighting to CLM2, CLM1 or MSM is required."},
+ {c:"consol",q:"What is 'Champagne Tuesday'?",a:"The celebration for all cadets who passed MIOT, held in Week 5 before graduation the following week (Week 6)."},
+ {c:"p2ground",q:"What happens during aviation medical training at RAF Henlow?",a:"2 days teaching limitations of the human body, visual limitations, orientation problems and not trusting your senses; anthropometric measurements are taken to check cockpit fit, and eyesight/hearing are tested; includes chamber rapid decompression 2-12k and hypoxia/disorientation practicals."},
+ {c:"p2ground",q:"What does centrifuge training involve?",a:"1 day at Cranwell, subjecting trainees to G-force for the Prefect/Tutor, teaching breathing techniques and muscle tensing."},
+ {c:"p2ground",q:"What is Crew Resource Management (CRM) training?",a:"2 days at Cranwell — a systematic approach using non-technical skills (communication, leadership, teamwork, decision-making) to optimise resources for safer, more efficient flight, focused on managing human error and crew coordination."},
+ {c:"p2ground",q:"What is Permissive Land Survival training?",a:"5 days at Cranwell — field training for surviving in low-threat areas with freedom of movement; essentially non-tactical, hardcore camping."},
+ {c:"p2ground",q:"What is MAGS and how long does it run?",a:"Military Aviation Ground School: 5.6 weeks with 3FTS at Cranwell, classroom-based teaching across 11 subjects including flight regulations, flight planning, theory of flight, and navigation theory."},
+ {c:"p2ground",q:"What happens in Elementary Flying Training (EFT)?",a:"14.7 weeks with 57 Sqn at Cranwell/Barkston Heath: 33 hours synthetic, 27 hours live flying, teaching basic handling, navigation, instrument and low flying; first solo is on the Prefect, after which trainees are streamed to RPAS, Combat Air, Multi-engine or Rotary Wing."},
+ {c:"p2fly",q:"What aircraft is used for Fast Jet lead-in training, and how long is it?",a:"11.7 weeks with 57 Sqn at Cranwell on the Prefect (12 hrs synthetic / 31 hrs live), teaching formation flying and advanced navigation."},
+ {c:"p2fly",q:"Describe Basic Flying Training for Fast Jet.",a:"36 weeks with 72 Sqn at RAF Valley, 64 hours synthetic / 46 hours live flying, on the Texan."},
+ {c:"p2fly",q:"What is the final phase before OCU for Fast Jet pilots?",a:"Advanced Fast Jet Training (tactical and weapons phase): 25.1 weeks with 4 Sqn at Valley, 33 hrs synthetic / 38 hrs live on the Hawk."},
+ {c:"p2fly",q:"What does Multi-Engine pilot training involve?",a:"38.7 weeks with 45 Sqn at Cranwell, 107 hours synthetic / 53 hours live flying; pilots and rear crew train together with the squadron."},
+ {c:"p2fly",q:"What is Dunker training?",a:"A day at RNAS Yeovilton teaching underwater escape from a ditched helicopter (HUET) — practicals progress from submerged/daylight through to submerged, inverted, darkness."},
+ {c:"p2fly",q:"Describe Basic Rotary Training.",a:"25 weeks with 660 Sqn AAC or 705 Naval Air Sqn at RAF Shawbury: 48 hrs synthetic / 50 hrs live flying on the Juno."},
+ {c:"p2fly",q:"What is the purpose of Aviation Maritime Survival training at St Mawgan?",a:"3 days preparing aircrew for water landings — life rafts, cold water, emergency equipment, escape, raft management and helicopter winching recovery."},
+ {c:"p3",q:"How long is Typhoon OCU training and where?",a:"38 weeks with 29 Sqn at RAF Coningsby."},
+ {c:"p3",q:"How long is Lightning F-35B OCU training and where?",a:"36 weeks with 207 Sqn at RAF Marham."},
+ {c:"p3",q:"How long is Chinook OCU training and where?",a:"36 weeks with 28 Sqn at RAF Benson."},
+ {c:"p3",q:"Which aircraft has no OCU?",a:"The Envoy."},
+ {c:"p3",q:"How many Typhoons does the RAF operate and from which squadrons?",a:"137, on 1, 2, 6 and 9 Sqn at Lossiemouth and 3, 11 and 12 (Joint UK-Qatar) Sqn at Coningsby."},
+ {c:"p3",q:"What further Phase 3 training opportunities exist?",a:"FOI request, a Degree in Aviation Systems Management with the Open University, becoming a qualified instructor, test pilot training, and language courses."},
+ {c:"stations",q:"What is RAF Cranwell home to?",a:"MIOT, RAF recruitment, HQ Air Cadets, and Central, 3, and 6 Flying Training Schools."},
+ {c:"stations",q:"What happens at RAF Boulmer?",a:"Aircraft detection — home to the air surveillance and control system used to defend UK airspace."},
+ {c:"stations",q:"What is RAF Brize Norton's role?",a:"The RAF's largest base and air mobility hub for strategic/tactical air transport and air-to-air refuelling (Voyager, A400M, C-17)."},
+ {c:"stations",q:"What is at RAF Fylingdales?",a:"Ballistic missile early warning, part of the US early warning system, using SSPAR-type radar for space surveillance and debris tracking."},
+ {c:"stations",q:"What is High Wycombe home to?",a:"HQ Air Command, all group commands, and the National Air and Space Operations Centre (NASOC), which scrambles Typhoons for QRA."},
+ {c:"stations",q:"What is RAF Spadeadam used for?",a:"A 9,600-acre Electronic Warfare Tactics facility where aircrews practise manoeuvres against a variety of contemporary threats and targets."},
+ {c:"stations",q:"What is unique about RAF Northolt?",a:"A strategic London site flying the Envoy, used as the airport for transporting heads of state and VIPs; home to The Royal and King's Colour squadrons."},
+ {c:"stations",q:"What is 78 Sqn at Swanwick responsible for?",a:"Part of the AC2 force inside the London Area Control Centre — supports civil/military flights across the UK Flight Info Region, runs the Distress and Diversion cell, and manages the Military Airspace Management Cell; a resilience backup to sister Sqn 19 at Boulmer."},
+ {c:"nato",q:"When and why was NATO formed?",a:"Formed 4 April 1949 by the North Atlantic Treaty in Washington to deter Soviet expansionism, forbid the revival of nationalist militarism in Europe, and encourage European political integration."},
+ {c:"nato",q:"What does Article 5 state, and when was it last triggered?",a:"An attack on one is an attack on all; last triggered by the USA following 9/11."},
+ {c:"nato",q:"What is the difference between Article 4 and Article 5?",a:"Article 4 allows a member state to call for official consultation when its territory is threatened — a precursor to Article 5 activation."},
+ {c:"nato",q:"What are NATO's defence spending targets?",a:"Historically 2% of GDP; now 5% total, split into 3.5% core defence and 2.5% resilience/infrastructure development."},
+ {c:"nato",q:"Who are NATO's most recent members, and why did they join?",a:"Finland (4 April 2023) and Sweden (7 March 2024), in response to Russia's invasion of Ukraine."},
+ {c:"nato",q:"Who is NATO's Secretary General?",a:"Mark Rutte, since October 2024, previously Dutch Prime Minister."},
+ {c:"ops",q:"Walk through the QRA scramble sequence.",a:"A threat is detected at the Control and Reporting Centre (RAF Boulmer) using radar/civil ATC/intel to build a Recognised Air Picture with NASOC (High Wycombe); if sufficient, Boulmer contacts Lossiemouth QRA, which scrambles 1 Sqn Typhoons (Coningsby Typhoons standing by, Voyagers on standby at Brize); the threat is escorted out of UK airspace and Typhoons return to Lossiemouth."},
+ {c:"ops",q:"What is Operation SHADER?",a:"The RAF's commitment since 9 September 2014 to the international coalition against ISIL/Daesh in Iraq, Libya, Lebanon and Eastern Syria, providing humanitarian aid, ISR and airstrikes."},
+ {c:"air",q:"How is air power defined in JDP 0-30?",a:"\"The ability to use air capabilities in and from the air, to influence the behaviour of actors and the course of events.\""},
+ {c:"air",q:"What are the three core characteristics of air power?",a:"Height, Speed and Reach."},
+ {c:"air",q:"How does 'height' benefit air power over land and sea power?",a:"It enables observation and delivery of activities in land and maritime environments, and 3D movement gives better survivability than the largely 2D sea and land domains."},
+ {c:"air",q:"How does speed generate 'tempo'?",a:"Tempo is doing one thing after another, staying one step ahead — speed allows rapid, responsive projection of power and exploiting time to pressure adversaries while under little pressure yourself."},
+ {c:"air",q:"What is the tactical benefit of low-speed flight?",a:"Extended loiter time — surveillance, adjusting to changing conditions, striking time-sensitive targets, and better suppression of mobile air defences before they can relocate."},
+ {c:"air",q:"How does 'reach' give air power unrivalled coverage?",a:"Air covers 100% of the world's surface, unimpeded by terrain, allowing distant/isolated targets to be prosecuted and restrictions like minefields to be circumvented."},
+ {c:"air",q:"What is 'agility' in air power terms?",a:"A combination of responsiveness, adaptability, flexibility and resilience, allowing assets to move quickly between strategic, operational and tactical levels — sometimes within the same mission."},
+ {c:"air",q:"What produces air power's 'ubiquity'?",a:"Height, speed, reach and agility combined mean threats can be posed or countered across a wide area with far fewer constraints than in land or maritime environments."},
+ {c:"air",q:"How does 'concentration' let air power replace combat mass?",a:"Speed, reach and agility allow force to be concentrated in time and space; precision weaponry means one aircraft can achieve what would otherwise need a hundred men."},
+ {c:"air",q:"What is meant by air power's 'impermanence'?",a:"Aircraft can't stay airborne indefinitely and cannot be rearmed/maintained in flight, so actions may need repeating — though this avoids the political/military liabilities of an extended terrestrial presence."},
+ {c:"air",q:"How is the 'fragility' of aircraft distinct from 'vulnerability'?",a:"Aircraft carry little armour so battle damage can be catastrophic (fragility), but survivability is achieved instead through height, speed and manoeuvrability, not armour."},
+ {c:"air",q:"What is the 'limited payload' constraint of air power?",a:"Aircraft carry less than sea or land assets, but this is traded for speed and reach and the ability to insert where surface forces can't reach — a small payload delivered swiftly can matter more than a large one delivered slowly."},
+ {c:"air",q:"How does basing and overflight constrain air power?",a:"Aircraft depend on basing, support, protection, and legal overflight rights to reach a theatre; the UK's diplomatic influence generally secures this, and carrier-based aircraft offer a workaround for coastal targets."},
+ {c:"air",q:"What are the two counter-air mission types under Control of the Air?",a:"Offensive Counter-Air (OCA): surface attack, fighter sweep/escort, SEAD, high-value airborne asset attack. Defensive Counter-Air (DCA): active (detect-identify-intercept) and passive (camouflage/conceal/deceive, harden/disperse/recuperate, redundancy, mobility, CBRN) measures."},
+ {c:"air",q:"What are the three attack categories in JDP 0-30?",a:"Strategic attack, counter-land operations (air interdiction, close air support), and counter-maritime operations (anti-submarine warfare, surface warfare)."},
+ {c:"air",q:"What is the difference between surveillance and reconnaissance?",a:"Surveillance is continuous, systematic observation of a wide area giving broad warning of adversarial actions; reconnaissance observes a specific area for a reduced time to gain specific information about specific activities."},
+ {c:"air",q:"What does the ISR intelligence cycle (PED) stand for?",a:"Tasking, Collection, Processing, Exploitation, Dissemination."},
+ {c:"air",q:"What are the two categories of Air Mobility?",a:"Air-to-air refuelling (AAR) and airlift (hub and spoke, airborne operations, medevac, special ops), plus personnel recovery (SAR, combat recovery)."},
+ {c:"air",q:"What does DCA's 'active' air/missile defence consist of?",a:"Detect – Identify – Intercept."},
+ {c:"air",q:"What does DCA's 'passive' air/missile defence consist of?",a:"Detect – Camouflage/Conceal/Deceive – Harden/Disperse/Recuperate – Redundancy – Mobility – CBRN."},
+ {c:"air",q:"What four missions make up Offensive Counter-Air (OCA)?",a:"Surface attack, fighter sweep/escort, suppression of enemy air defences (SEAD), and high-value airborne asset attack."},
+ {c:"air",q:"What is the distinction between an 'adversary' and an 'enemy' in air power doctrine?",a:"An adversary is an actor you look to defeat; an enemy is one you look to destroy."},
+ {c:"air",q:"How can low-speed flight help suppress a mobile air defence target such as a SAM battery?",a:"Extended loiter time lets the target be struck before it has a chance to relocate, rather than losing it during transit to the area."},
+ {c:"air",q:"Why might low-cost UAVs offer more 'expendable power' than crewed aircraft?",a:"They trade capability for low cost, allowing more assets to be risked for a given effect — a dynamic clearly seen in Ukraine."},
+ {c:"air",q:"Why is weather less of a constraint on air power today than it was historically?",a:"Modern technology allows most military aircraft to operate in the majority of conditions, and can even give an advantage against an adversary unable to detect aircraft through cloud or at night."},
+ {c:"air",q:"How can carrier-based aircraft work around basing and overflight limitations?",a:"They allow strikes on any country bordering an ocean without needing land-based overflight rights or a host-nation airbase."},
+
+ {c:"consol",q:"What happens in Consolidation Week 6?",a:"Graduation — the final week of the MIOT course."},
+
+ {c:"p2ground",q:"How many subjects are taught during MAGS, and can you name a couple?",a:"11 subjects, including flight regulations, flight planning, theory of flight, and navigation theory, among others."},
+ {c:"p2fly",q:"How many hours of synthetic and live flying make up Elementary Flying Training (EFT)?",a:"33 hours synthetic and 27 hours live flying."},
+ {c:"p2fly",q:"How many hours of synthetic and live flying make up Fast Jet Training and Advanced Fast Jet Training?",a:"Fast Jet Training (25 Sqn): 47 hours synthetic / 46 hours live. Advanced Fast Jet Training (4 Sqn): 33 hours synthetic / 38 hours live."},
+ {c:"p2fly",q:"How many hours of synthetic and live flying make up Multi-Engine Pilot Training?",a:"107 hours synthetic and 53 hours live flying, over 38.7 weeks with 45 Sqn at Cranwell."},
+ {c:"p2fly",q:"How many hours of synthetic and live flying make up Basic Rotary Training?",a:"48 hours synthetic and 50 hours live flying, over 25 weeks."},
+ {c:"p3",q:"How long is Poseidon OCU training, and with which squadron?",a:"27 weeks 3 days, with 42 Sqn at RAF Lossiemouth."},
+ {c:"p3",q:"How long is Protector OCU training, and with which squadron?",a:"21 weeks, with 54 Sqn at RAF Waddington."},
+ {c:"p3",q:"How long is Rivet Joint OCU training, and with which squadron?",a:"32 weeks, with 54 Sqn at RAF Waddington — the longest ISTAR OCU course."},
+
+ {c:"exercise",q:"What is Exercise Phoenix Edge?",a:"A 3-day exercise in a simulated environment on an airfield (Barkston Heath), forming the culmination of the Military Skills Module."},
+ {c:"exercise",q:"When does Exercise Phoenix Edge take place?",a:"MSM Week 6 — the final week of Module 1."},
+ {c:"exercise",q:"What do you do during Phoenix Edge?",a:"You are constantly assessed on skill at arms/weapons handling, CBRN, fieldcraft and drills, and first aid. You practise individual fieldcraft skills such as target indication and reacting to a fire control order, plus minor tactics for a patrol coming under effective enemy fire. On the final day, you rotate through minor battle exercise scenarios."},
+ {c:"exercise",q:"What do you learn from Phoenix Edge?",a:"It validates every force protection skill taught in the Military Skills Module, confirming you can apply skill at arms, CBRN, fieldcraft and first aid together under pressure in a deployed, patrol-based scenario."},
+ {c:"exercise",q:"What is Exercise Dynamic Edge?",a:"A 3-day field exercise that acts as a rehearsal deployment ahead of the 'actual' deployment in Eagle's Edge."},
+ {c:"exercise",q:"When does Exercise Dynamic Edge take place?",a:"CLM1 Week 3."},
+ {c:"exercise",q:"What do you do during Dynamic Edge?",a:"You practise commanding small teams while carrying out the commander's intent in a complex ground environment, applying leadership theory learned earlier in CLM1."},
+ {c:"exercise",q:"What do you learn from Dynamic Edge?",a:"It tests your CLM skills at a foundational level, building the command and planning experience needed to succeed on the larger Eagle's Edge exercise that follows."},
+ {c:"exercise",q:"What is Exercise Eagle's Edge?",a:"A 6-day CLM exercise — essentially an intensified version of Dynamic Edge — that hones all the skills and knowledge learned so far in the course."},
+ {c:"exercise",q:"When does Exercise Eagle's Edge take place?",a:"CLM1 Week 5."},
+ {c:"exercise",q:"What do you do during Eagle's Edge?",a:"You take on longer leads in a higher-intensity, ever-changing hostile environment, applying basic planning requirements expected of junior officers. Chinooks from 18 Sqn Odiham provide troop movement and patrol insertion, and JTACs from the Coningsby Air-Land Integration Cell support the exercise."},
+ {c:"exercise",q:"What do you learn from Eagle's Edge?",a:"For most cadets it's the first exposure to military flying and enablers such as JTACs, and it tests all CLM skills learned so far under sustained pressure; debriefs are student-conducted, developing self-assessment skills."},
+ {c:"exercise",q:"What is Exercise Commander's Edge?",a:"A 4-day exercise simulating work in an HQ rather than in the field."},
+ {c:"exercise",q:"When does Exercise Commander's Edge take place?",a:"CLM2 Week 6, the final week of Module 3."},
+ {c:"exercise",q:"What do you do during Commander's Edge?",a:"You learn to apply Air Command and Control (AC2) in a practical scenario, rotating through multiple HQ jobs such as intelligence and operations."},
+ {c:"exercise",q:"What do you learn from Commander's Edge?",a:"It culminates the CLM2 module, testing your ability to apply AC2 theory practically in a headquarters environment rather than the field-based command taught earlier in the course."},
+ {c:"exercise",q:"What is Exercise First Week?",a:"An office management simulator representing the first week on a hold or first posting after Phase 2 training."},
+ {c:"exercise",q:"When does Exercise First Week take place?",a:"Consolidation Week 1, the first week of Module 4."},
+ {c:"exercise",q:"What do you do during Exercise First Week?",a:"You manage an office environment that typically throws up a welfare or discipline case, requiring you to apply the welfare and line management skills taught earlier in the course."},
+ {c:"exercise",q:"What do you learn from Exercise First Week?",a:"It is the culmination of CLM1, welfare and line management lessons, testing whether you can handle real administrative and welfare responsibilities as a junior officer."},
+ {c:"exercise",q:"What is Exercise Highland Edge?",a:"A week-long Adventure Training detachment at RRC Grantown-on-Spey in the Scottish Highlands, including a 2.5-day leadership exercise — an extended version of RRC Crickhowell."},
+ {c:"exercise",q:"When does Exercise Highland Edge take place?",a:"Consolidation Week 2."},
+ {c:"exercise",q:"What do you do during Highland Edge?",a:"You undertake Adventure Training and a leadership exercise in austere Highland conditions, demonstrating both physical resilience and leadership under pressure."},
+ {c:"exercise",q:"What do you learn from Highland Edge?",a:"It culminates PT and CLM1, confirming that your leadership style holds up in demanding physical and environmental conditions."},
+ {c:"exercise",q:"What is Exercise Astra Edge?",a:"An Air Command and Control (AC2) based exercise set in a deployed scenario — an HQ on an expeditionary air wing — an extended version of Commander's Edge."},
+ {c:"exercise",q:"When does Exercise Astra Edge take place?",a:"Consolidation Week 3."},
+ {c:"exercise",q:"What do you do during Astra Edge?",a:"You work within a deployed expeditionary air wing HQ, applying planning and AC2 skills to a more extended and complex scenario than Commander's Edge."},
+ {c:"exercise",q:"What do you learn from Astra Edge?",a:"It is the culmination of your planning and AC2 training across the whole course, confirming your readiness before the final written and verbal assessments."},
+
+ {c:"nato",q:"What is NATO Mission Iraq (NMI)?",a:"A non-combat advisory and capacity-building mission established in Baghdad in 2018, coordinating with the EU, UN and the anti-ISIS coalition to strengthen Iraqi security institutions so Iraq can prevent the return of ISIS."},
+ {c:"nato",q:"What is NATO's Kosovo Force (KFOR)?",a:"A peacekeeping force of roughly 4,500 troops maintaining a safe and secure environment in Kosovo since NATO's 1999 military intervention ended the violence and humanitarian disaster there."},
+ {c:"nato",q:"What is Operation Sea Guardian?",a:"NATO's successor to Active Endeavour, keeping the Mediterranean safe through maritime security capacity-building, situational awareness and counterterrorism, running 5–6 focused operations a year."},
+ {c:"nato",q:"What is NATO's Aegean activity?",a:"NATO ships conducting ISR and monitoring crossings in the Aegean Sea to help manage the migrant crisis."},
+ {c:"nato",q:"What is Operation Active Fence?",a:"A NATO mission defending Turkey from Syrian missile threats."},
+ {c:"nato",q:"What is Operation Eastern Sentry?",a:"A mission increasing NATO's capacity on its eastern flank — air policing plus ground and maritime presence — particularly to prevent Russian drone incursions."},
+ {c:"nato",q:"What is Operation Baltic Sentry?",a:"Protection of seabed infrastructure in the Baltic Sea and defence against Russia's shadow fleet."},
+
+ {c:"ops",q:"What is Operation BILOXI/AZOTIZE?",a:"A rotating air policing commitment to NATO's eastern flank — Biloxi covers Romania in the south, Azotize covers the Baltics in the north."},
+ {c:"ops",q:"What are South Atlantic Island Operations?",a:"Ongoing RAF air defence and transport support in the South Atlantic, primarily flown out of Mount Pleasant in the Falklands."},
+ {c:"ops",q:"What is Exercise Soaring Falcon?",a:"An annual exercise consisting of regular deployments with the Qatari Emiri Air Force, building interoperability and developing capabilities; 11 and 12 Sqn are shared with the QEAF."},
+ {c:"ops",q:"What is Exercise Magic Carpet?",a:"A two-week flying programme in Oman strengthening the relationship with the Omani Air Force — Typhoons and Voyagers fly air-to-ground and air-to-air missions to practise scenarios and develop essential skills."},
+ {c:"ops",q:"What is Exercise Bersama Lima?",a:"Training with Five Power Defence Arrangements (FPDA) allies — New Zealand, UK, Australia, Singapore and Malaysia — in Malaysia, practising joint strategic coordination and real-time communication across air, land and sea."},
+ {c:"ops",q:"What is Exercise Austral Endurance?",a:"An annual exercise supporting the British Antarctic Survey with airdrop resupply missions from Mount Pleasant, also training crews in long-range stores insertion for future humanitarian missions."},
+ {c:"ops",q:"What is Exercise Arctic Challenge?",a:"Europe's largest air power exercise, hosted biennially by Norway, Sweden and Finland, enhancing large-scale cross-border air combat readiness in the High North with advanced fighter integration such as the F-35."},
+ {c:"ops",q:"What is Virtual Flag?",a:"Training in virtual battlefield scenarios at Kirtland AFB, New Mexico, covering the full spectrum of air, land, surface, space and cyber warfighting by NATO nations."},
+ {c:"ops",q:"What is Exercise Pitch Black?",a:"A biennial deployment to Northern Australia practising air-to-air refuelling and interoperability with the RAAF, plus offensive and defensive counter-air combat in a simulated war environment under low-light conditions."},
+ {c:"ops",q:"What is Exercise Red Flag?",a:"A two-week series of exercises run by the USA, held several times a year in Nebraska — the largest high-intensity air warfighting exercise in the world, with RAF aircraft training alongside the Royal Australian Air Force and other NATO partners."},
+
+ {c:"aircraft",q:"What is the Voyager used for, and where is it based?",a:"Air-to-air refuelling and strategic/tactical transport; 14 aircraft fly with 10 and 101 Sqn at RAF Brize Norton, with OCU training taking 22 weeks on 10 Sqn."},
+ {c:"aircraft",q:"What is the A400M used for, and where is it based?",a:"Tactical air transport; 22 aircraft fly with 30 and 70 Sqn at RAF Brize Norton, with OCU training taking 30 weeks on 24 Sqn."},
+ {c:"aircraft",q:"What is the C-17 Globemaster used for, and where is it based?",a:"Strategic airlift; 9 aircraft fly with 99 Sqn at RAF Brize Norton, with OCU training taking 24 weeks on 24 Sqn."},
+ {c:"aircraft",q:"What is the Envoy used for, and where is it based?",a:"VIP and head-of-state transport; 2 aircraft fly with 32 (The Royal) Sqn at RAF Northolt. It has no OCU."},
+ {c:"aircraft",q:"What is the Poseidon used for, and where is it based?",a:"Maritime patrol and anti-submarine warfare; 9 aircraft fly with 120 and 201 Sqn at RAF Lossiemouth, with OCU training taking 27 weeks 3 days on 42 Sqn."},
+ {c:"aircraft",q:"What is the Wedgetail used for, and where is it based?",a:"Airborne early warning; 1 aircraft (2 more on order) flies with 8 Sqn at RAF Lossiemouth; OCU length is unspecified, run by 42 Sqn."},
+ {c:"aircraft",q:"What is Shadow used for, and where is it based?",a:"Intelligence, surveillance and reconnaissance; 8 aircraft fly with 14 Sqn at RAF Waddington, with OCU training taking 26 weeks on 54 Sqn."},
+ {c:"aircraft",q:"What is Rivet Joint used for, and where is it based?",a:"Signals intelligence; 3 aircraft fly with 51 Sqn at RAF Waddington, with OCU training taking 32 weeks on 54 Sqn."},
+ {c:"aircraft",q:"What is Protector used for, and where is it based?",a:"RPAS intelligence, surveillance and strike; 10 aircraft (6 more on order) fly with 13 and 31 Sqn at RAF Waddington, with OCU training taking 21 weeks on 54 Sqn."},
+ {c:"aircraft",q:"What is the Lightning (F-35B) used for, and where is it based?",a:"A 5th-generation multirole stealth fighter; around 40 aircraft (with 15 more planned by 2033) fly with 617 Sqn at RAF Marham, with OCU training taking 36 weeks on 207 Sqn."},
+ {c:"aircraft",q:"How many Typhoons does the RAF operate, and where are they based?",a:"137 aircraft, flying with 1, 2, 6 and 9 Sqn at RAF Lossiemouth and 3, 11 and 12 (Joint UK-Qatar) Sqn at RAF Coningsby, with OCU training taking 38 weeks on 29 Sqn."},
+ {c:"aircraft",q:"What is the Chinook used for, and where is it based?",a:"A heavy-lift support helicopter; 37 are currently operational (14 Extended Range aircraft on order for 2027, stabilising around 51), flying with 7, 18 and 27 Sqn at RAF Odiham, with OCU training taking 36 weeks on 28 Sqn at Benson."},
+ {c:"aircraft",q:"On which aircraft is the first EFT solo flown, and what else is it used for?",a:"The Prefect. It is used throughout Elementary Flying Training and for Fast Jet/Multi-Engine lead-in training, all with 57 Sqn at Cranwell."},
+ {c:"aircraft",q:"Which aircraft is used for Basic Flying Training on the Fast Jet pipeline?",a:"The Texan, flown with 72 Sqn at RAF Valley."},
+ {c:"aircraft",q:"Which aircraft is used for Fast Jet Training and Advanced Fast Jet Training?",a:"The Hawk, flown with 25 Sqn (Fast Jet Training) and 4 Sqn (Advanced Fast Jet Training), both at RAF Valley."},
+ {c:"aircraft",q:"Which aircraft is used for Basic Rotary Training?",a:"The Juno, flown with 660 Sqn AAC or 705 Naval Air Sqn at RAF Shawbury."},
+ {c:"aircraft",q:"Which aircraft are used for Advanced and Maritime Rotary Training?",a:"The Juno and Jupiter for Advanced Rotary Training (60 Sqn, Shawbury); the Jupiter alone for Maritime Training (202 Sqn, RAF Valley)."},
+
+ {c:"stations",q:"What is RAF Akrotiri used for?",a:"A joint operating base supporting ongoing operations and sovereign base areas in the region; a forward mounting base for Middle East operations and fast jet training, home to Operation SHADER, with Jupiter helicopters providing SAR and firefighting."},
+ {c:"stations",q:"What is Ascension Island used for?",a:"Deterring aggression against UK South Atlantic overseas territories, and acting as a staging post for flights to the Falklands."},
+ {c:"stations",q:"What is RAF Gibraltar used for?",a:"A staging post for aircraft on operations and a supporting base for major NATO exercises; its runway is shared with civilian flights."},
+ {c:"stations",q:"What aircraft are stationed at Mount Pleasant in the Falklands?",a:"4 Typhoons, a Voyager, Chinooks and an A400M, providing QRA in the South Atlantic."},
+ {c:"stations",q:"What happens at RAF Benson?",a:"Chinooks operate from here and Joint Aviation Command is stationed here; it trains crew for Jupiter deployments in Cyprus and Brunei, and hosts the National Police Air Service and Thames Air Ambulance."},
+ {c:"stations",q:"What is RAF Boscombe Down used for?",a:"Run by QinetiQ, it provides testing facilities and the test pilot school."},
+ {c:"stations",q:"What is RAF Digby used for?",a:"Cyber reserve and signals units."},
+ {c:"stations",q:"What is RAF Halton used for?",a:"BRTC and DESNCO training."},
+ {c:"stations",q:"What is RAF Honington used for?",a:"Home to the RAF Regiment and RAF Police, providing their initial and further training."},
+ {c:"stations",q:"What is RAF Leeming used for?",a:"Trains, delivers and supports Expeditionary Air Wings; its proximity to Spadeadam, Otterburn and Catterick makes it the preferred site for deployed exercises and detachments."},
+ {c:"stations",q:"What is RAF Leuchars used for?",a:"A relief airfield for RAF Lossiemouth."},
+ {c:"stations",q:"What is RAF Shawbury used for?",a:"1 TS helicopter training, and home to the Defence College of Air and Space Operations."},
+ {c:"stations",q:"What is RAF St Mawgan used for?",a:"The Defence SERE Training Organisation; it also provides some Phase 2 training, including maritime survival training."},
+ {c:"stations",q:"What is RAF Syerston used for?",a:"Home to 2FTS and gliding for the RAFAC and non-aircrew."},
+ {c:"stations",q:"What is RAF Wyton used for?",a:"A STRATCOM station and home to the National Centre for Geospatial Intelligence, the MoD Police HQ, and the Defence Infrastructure Organisation's regional HQ."},
+ {c:"stations",q:"What is RAF Woodvale used for?",a:"UAS and AEF (Air Experience Flight) activity."},
+ {c:"stations",q:"What is RAF Cosford used for?",a:"A major part of the Defence College of Technical Training, where engineers and similar trades are trained."},
+
+ {c:"role",q:"What is the overall role of the RAF?",a:"Defending the skies of Britain and projecting Britain's power and influence around the world."},
+ {c:"role",q:"What does 'Respond to threats' mean as an RAF role?",a:"QRA is ready to scramble aircraft to intercept threats breaching UK and allied airspace; combating ISIL is one of the RAF's main objectives."},
+ {c:"role",q:"What does 'Prevent conflict' mean as an RAF role?",a:"Identifying and managing threats before they materialise through ISR, with personnel and aircraft rapidly deployable to deter conflict and defeat adversaries if necessary; the RAF operates across 4 continents, including major operations in Eastern Europe, the Mediterranean and the South Atlantic."},
+ {c:"role",q:"What does 'Watch the skies' mean as an RAF role?",a:"Radars, mobile units, aircraft and satellites gather up-to-date information on global air activity; the Air Surveillance and Control Systems Force continuously compiles a Recognised Air Picture (RAP) of UK airspace, and space is monitored for debris and potential ballistic missiles."},
+ {c:"role",q:"What does 'Deliver aid' mean as an RAF role?",a:"Providing military aid to civilian authorities, disaster relief, humanitarian aid, and evacuations."},
+ {c:"role",q:"What does 'Work in partnership' mean as an RAF role?",a:"Joint action with the Royal Navy and Army towards a common goal, constant training with NATO and partners, and diplomacy that secures the use of foreign bases; training other air forces builds their capacity to help the UK."},
+ {c:"role",q:"What does 'Combat cyber threats' mean as an RAF role?",a:"RAF cyberspace communications specialists are deployed globally to combat the growing threat of cyber attacks."},
+ {c:"role",q:"What are some challenges of RAF life mentioned in the notes?",a:"Being away from home on base and deployments, additional duties, discipline, and security."},
+ {c:"role",q:"How does the RAF help post-EFT trainees maintain flying skills while they wait for further training?",a:"It aims to place them, on a rolling basis, in roles that maintain flying continuity — such as Project Officer for a Red Arrows Tour or Cultural Support to the Defence Academy — minimising skill fade and refresher costs while gaining valuable experience."},
+];
+
+const QUIZ = [
+ {c:"miot",q:"How many weeks does MIOT last in total?",o:["18 weeks","24 weeks","30 weeks","12 weeks"],a:1},
+ {c:"miot",q:"What uniform is worn from the start of CLM2?",o:["No.1s (ceremonial)","No.3s (greens)","No.2s (blues)","Flying suits"],a:2},
+ {c:"miot",q:"Which exercise is a 3-day simulated airfield deployment validating force protection at the end of MSM?",o:["Dynamic Edge","Phoenix Edge","Commander's Edge","First Week"],a:1},
+ {c:"clm1",q:"How long is Exercise Eagle's Edge?",o:["3 days","4 days","6 days","2 weeks"],a:2},
+ {c:"clm1",q:"Who supports Eagle's Edge with helicopters for troop movement?",o:["28 Sqn at Benson","18 Sqn at Odiham","7 Sqn at Odiham","202 Sqn at Valley"],a:1},
+ {c:"clm1",q:"In which week of CLM1 does PLE1 take place?",o:["Week 1","Week 2","Week 4","Week 6"],a:1},
+ {c:"clm2",q:"Where is CLM2 Week 1's Adventure Training held?",o:["RRC Grantown-on-Spey","Brecon Beacons (RRC Crickhowell)","St Mawgan","RAF Henlow"],a:1},
+ {c:"clm2",q:"What does the CLM2 carousel NOT include?",o:["Line management","Welfare/Care in Leadership","FAC2","Aviation medical training"],a:3},
+ {c:"consol",q:"What is 'THE TELL'?",o:["The graduation ceremony","Being told your pass/fail result","A weekly welfare check-in","A written exam result briefing"],a:1},
+ {c:"consol",q:"Where does Exercise Highland Edge take place?",o:["Brecon Beacons","Grantown-on-Spey, Scottish Highlands","Barkston Heath","RAF Valley"],a:1},
+ {c:"consol",q:"In which Consolidation week is Exercise Astra Edge held?",o:["Week 1","Week 2","Week 3","Week 5"],a:2},
+ {c:"p2ground",q:"Where is aviation medical training conducted?",o:["RAF Henlow","RAF Cranwell","RAF Shawbury","St Mawgan"],a:0},
+ {c:"p2ground",q:"How long is MAGS (Military Aviation Ground School)?",o:["14.7 weeks","5.6 weeks","38.7 weeks","2 days"],a:1},
+ {c:"p2ground",q:"On which aircraft is the first solo flight of EFT flown?",o:["Texan","Hawk","Prefect","Juno"],a:2},
+ {c:"p2fly",q:"How many weeks is Basic Flying Training (Fast Jet) at RAF Valley?",o:["24.7 weeks","36 weeks","11.7 weeks","25.1 weeks"],a:1},
+ {c:"p2fly",q:"Which aircraft is used in Advanced Fast Jet Training?",o:["Texan","Prefect","Hawk","Typhoon"],a:2},
+ {c:"p2fly",q:"Where does Multi-Engine pilot training take place?",o:["45 Sqn at Cranwell","57 Sqn at Cranwell","72 Sqn at Valley","660 Sqn at Shawbury"],a:0},
+ {c:"p2fly",q:"Dunker training is held where?",o:["St Mawgan","RNAS Yeovilton","RAF Shawbury","RAF Henlow"],a:1},
+ {c:"p3",q:"How long is Typhoon OCU training?",o:["36 weeks","38 weeks","21 weeks","24 weeks"],a:1},
+ {c:"p3",q:"Which aircraft type has no OCU?",o:["Poseidon","Envoy","Protector","Wedgetail"],a:1},
+ {c:"p3",q:"Chinook OCU training runs with which squadron?",o:["7 Sqn at Odiham","28 Sqn at Benson","18 Sqn at Odiham","60 Sqn at Shawbury"],a:1},
+ {c:"stations",q:"Which station is home to the Battle of Britain Memorial Flight (BBMF)?",o:["Coningsby","Marham","Waddington","Valley"],a:0},
+ {c:"stations",q:"Which station hosts the National Air and Space Operations Centre?",o:["RAF Boulmer","RAF High Wycombe","RAF Northolt","RAF Waddington"],a:1},
+ {c:"stations",q:"Which station is the ISTAR hub with the Air Warfare Centre?",o:["Waddington","Lossiemouth","Marham","Wyton"],a:0},
+ {c:"stations",q:"What is unique about RAF Northolt's role?",o:["ISTAR hub","Transports heads of state/VIPs (The Royal, King's Colour Sqns)","Ballistic missile early warning","Test pilot school"],a:1},
+ {c:"nato",q:"When was NATO formed?",o:["4 April 1949","9 September 1954","3 May 1945","7 March 1957"],a:0},
+ {c:"nato",q:"Article 5 was last invoked after which event?",o:["Fall of the Berlin Wall","9/11","Russian invasion of Ukraine","Kosovo intervention"],a:1},
+ {c:"nato",q:"NATO's newest members joined in response to what?",o:["The Iraq War","Russia's invasion of Ukraine","The Bosnian War","The migrant crisis"],a:1},
+ {c:"nato",q:"Who is NATO's Secretary General (since Oct 2024)?",o:["Jens Stoltenberg","Mark Rutte","Ursula von der Leyen","Boris Pistorius"],a:1},
+ {c:"nato",q:"What is the core defence spending target within NATO's overall 5%?",o:["2%","3.5%","2.5%","4%"],a:1},
+ {c:"ops",q:"Where is the Control and Reporting Centre for QRA?",o:["RAF Boulmer","RAF High Wycombe","RAF Coningsby","RAF Lossiemouth"],a:0},
+ {c:"ops",q:"Operation SHADER has been active since when?",o:["9 September 2014","1999","4 April 2023","2018"],a:0},
+ {c:"ops",q:"Which exercise is run biennially in Northern Australia?",o:["Red Flag","Pitch Black","Arctic Challenge","Bersama Lima"],a:1},
+ {c:"ops",q:"Exercise Red Flag is held in which country?",o:["Australia","Norway","USA","Malaysia"],a:2},
+ {c:"air",q:"What are the three core characteristics of air power?",o:["Height, Speed, Cost","Height, Speed, Reach","Agility, Ubiquity, Cost","Speed, Payload, Reach"],a:1},
+ {c:"air",q:"What does 'tempo' mean in air power doctrine?",o:["Rate of aircraft production","Doing one thing after another, staying a step ahead","The speed of a single aircraft","Number of sorties per day"],a:1},
+ {c:"air",q:"What does 'PED' refer to in the ISR intelligence cycle?",o:["Plan, Execute, Debrief","Processing, Exploitation, Dissemination","Position, Elevation, Direction","Patrol, Escort, Defend"],a:1},
+ {c:"air",q:"Which limitation of air power refers to inability to rearm mid-flight?",o:["Fragility","Impermanence","Limited payload","Weather dependency"],a:1},
+ {c:"air",q:"Fragility in aircraft is best distinguished from what?",o:["Cost","Vulnerability","Payload","Reach"],a:1},
+ {c:"air",q:"Which is an example of Offensive Counter-Air (OCA)?",o:["Passive air defence","Suppression of enemy air defence","Detect-identify-intercept","CBRN hardening"],a:1},
+ {c:"air",q:"What are the two elements of Defensive Counter-Air (DCA)?",o:["Active and passive","Strategic and tactical","Offensive and reactive","Kinetic and non-kinetic"],a:0},
+ {c:"air",q:"Which of these is part of 'passive' DCA?",o:["Detect-Identify-Intercept","Harden/Disperse/Recuperate","Fighter sweep","Suppression of enemy air defences"],a:1},
+ {c:"air",q:"Which of these is part of Offensive Counter-Air (OCA)?",o:["Suppression of enemy air defences","CBRN hardening","Redundancy","Mobility"],a:0},
+ {c:"air",q:"In air power doctrine, what is the distinction between an adversary and an enemy?",o:["There is no distinction","An adversary is defeated, an enemy is destroyed","An enemy is a state, an adversary is non-state","An adversary only operates at sea"],a:1},
+ {c:"air",q:"Why can carrier-based aircraft work around basing limitations?",o:["They never need maintenance","They can strike any country bordering an ocean without needing land basing","They fly faster than land-based aircraft","They have unlimited payload"],a:1},
+ {c:"air",q:"What has historically constrained air power the most, though modern technology has reduced its impact?",o:["Cost","Night and poor weather","Payload","Basing rights"],a:1},
+
+ {c:"consol",q:"What is the final week of MIOT called?",o:["Champagne Tuesday","THE TELL","Grad","First Week"],a:2},
+ {c:"p2ground",q:"How many hours of live and synthetic flying make up Elementary Flying Training?",o:["27 live / 33 synthetic","33 live / 27 synthetic","14 live / 21 synthetic","46 live / 64 synthetic"],a:0},
+ {c:"p2fly",q:"How many hours of synthetic and live flying make up Multi-Engine Pilot Training?",o:["107 synthetic / 53 live","53 synthetic / 107 live","21 synthetic / 14 live","64 synthetic / 46 live"],a:0},
+
+ {c:"exercise",q:"Which exercise is a 3-day exercise on a simulated airfield closing out the Military Skills Module?",o:["Dynamic Edge","Phoenix Edge","First Week","Commander's Edge"],a:1},
+ {c:"exercise",q:"In which week of MIOT does Exercise Phoenix Edge take place?",o:["Week 3","Week 6","Week 11","Week 18"],a:1},
+ {c:"exercise",q:"Which exercise acts as a rehearsal deployment before Eagle's Edge?",o:["Dynamic Edge","Commander's Edge","Astra Edge","First Week"],a:0},
+ {c:"exercise",q:"How long is Exercise Dynamic Edge?",o:["3 days","6 days","4 days","1 week"],a:0},
+ {c:"exercise",q:"Which exercise is described as Dynamic Edge 'dialled up to 11'?",o:["Commander's Edge","Eagle's Edge","Astra Edge","Highland Edge"],a:1},
+ {c:"exercise",q:"How long is Exercise Eagle's Edge?",o:["3 days","4 days","6 days","2 weeks"],a:2},
+ {c:"exercise",q:"Which squadron provides Chinook support for Eagle's Edge?",o:["7 Sqn","18 Sqn","28 Sqn","27 Sqn"],a:1},
+ {c:"exercise",q:"Which cell provides JTACs to support Eagle's Edge?",o:["Coningsby Air-Land Integration Cell","Boulmer Control and Reporting Centre","High Wycombe NASOC","Waddington Air Warfare Centre"],a:0},
+ {c:"exercise",q:"Which exercise simulates working in an HQ rather than the field, applying AC2?",o:["Astra Edge","Commander's Edge","Dynamic Edge","First Week"],a:1},
+ {c:"exercise",q:"How long is Exercise Commander's Edge, and in which week does it occur?",o:["3 days, CLM1 Week 5","4 days, CLM2 Week 6","6 days, CLM1 Week 5","1 week, Consolidation Week 3"],a:1},
+ {c:"exercise",q:"Which exercise is an office management simulator of a first posting?",o:["First Week","Highland Edge","Astra Edge","Commander's Edge"],a:0},
+ {c:"exercise",q:"In which module and week does Exercise First Week take place?",o:["CLM2, Week 6","Consolidation, Week 1","MSM, Week 6","CLM1, Week 6"],a:1},
+ {c:"exercise",q:"Which exercise is held at RRC Grantown-on-Spey in the Scottish Highlands?",o:["Astra Edge","Highland Edge","Dynamic Edge","Phoenix Edge"],a:1},
+ {c:"exercise",q:"Highland Edge includes a leadership exercise of what length?",o:["1 day","2.5 days","4 days","6 days"],a:1},
+ {c:"exercise",q:"Which exercise is an extended version of Commander's Edge, set on an expeditionary air wing HQ?",o:["Astra Edge","Eagle's Edge","First Week","Highland Edge"],a:0},
+ {c:"exercise",q:"In which week of Consolidation does Exercise Astra Edge take place?",o:["Week 1","Week 2","Week 3","Week 5"],a:2},
+ {c:"exercise",q:"Put these exercises in the order they occur across MIOT: Commander's Edge, Phoenix Edge, Eagle's Edge, Astra Edge.",o:["Phoenix Edge, Eagle's Edge, Commander's Edge, Astra Edge","Eagle's Edge, Phoenix Edge, Astra Edge, Commander's Edge","Commander's Edge, Phoenix Edge, Astra Edge, Eagle's Edge","Astra Edge, Commander's Edge, Eagle's Edge, Phoenix Edge"],a:0},
+ {c:"exercise",q:"Which of the 7 major exercises culminates PT alongside CLM1?",o:["Highland Edge","Commander's Edge","Dynamic Edge","First Week"],a:0},
+ {c:"exercise",q:"Which exercise's debriefs are staff-facilitated but student-conducted?",o:["Phoenix Edge","Eagle's Edge","First Week","Commander's Edge"],a:1},
+ {c:"exercise",q:"Which of these is NOT one of the 7 major MIOT exercises?",o:["Highland Edge","Dynamic Edge","Soaring Falcon","Astra Edge"],a:2},
+
+ {c:"nato",q:"Where was NATO Mission Iraq (NMI) established, and when?",o:["Baghdad, 2018","Kabul, 2015","Damascus, 2020","Amman, 2018"],a:0},
+ {c:"nato",q:"Approximately how many troops make up KFOR in Kosovo?",o:["1,000","4,500","10,000","500"],a:1},
+ {c:"nato",q:"Sea Guardian is the successor to which earlier NATO operation?",o:["Active Endeavour","Eastern Sentry","Baltic Sentry","Active Fence"],a:0},
+ {c:"nato",q:"How many focused Sea Guardian operations run per year?",o:["1-2","5-6","10-12","20+"],a:1},
+ {c:"nato",q:"NATO's Aegean activity primarily addresses which issue?",o:["Piracy","The migrant crisis","Drug trafficking","Fishing disputes"],a:1},
+ {c:"nato",q:"Operation Active Fence defends which country from Syrian missile threats?",o:["Greece","Turkey","Cyprus","Bulgaria"],a:1},
+ {c:"nato",q:"Eastern Sentry and Baltic Sentry both primarily counter threats from which country?",o:["China","Iran","Russia","North Korea"],a:2},
+
+ {c:"ops",q:"Operation BILOXI covers which region?",o:["Baltics in the north","Romania in the south","The Black Sea","The Arctic Circle"],a:1},
+ {c:"ops",q:"South Atlantic Island operations are primarily flown from which base?",o:["Ascension Island","Gibraltar","Mount Pleasant","Akrotiri"],a:2},
+ {c:"ops",q:"Exercise Soaring Falcon is conducted with which air force?",o:["Royal Australian Air Force","Qatari Emiri Air Force","Royal Omani Air Force","Republic of Singapore Air Force"],a:1},
+ {c:"ops",q:"How long is the Exercise Magic Carpet flying programme in Oman?",o:["1 week","2 weeks","1 month","3 days"],a:1},
+ {c:"ops",q:"Exercise Bersama Lima trains with which grouping of nations?",o:["NATO","Five Power Defence Arrangements (FPDA)","Five Eyes","The Quad"],a:1},
+ {c:"ops",q:"Which exercise supports the British Antarctic Survey with airdrop resupply?",o:["Austral Endurance","Arctic Challenge","Virtual Flag","Pitch Black"],a:0},
+ {c:"ops",q:"Arctic Challenge is hosted biennially by which nations?",o:["Norway, Sweden, Finland","UK, France, Germany","USA, Canada, Iceland","Denmark, Netherlands, Belgium"],a:0},
+ {c:"ops",q:"Virtual Flag training takes place at which base?",o:["Kirtland AFB, New Mexico","Nellis AFB, Nevada","Edwards AFB, California","Eglin AFB, Florida"],a:0},
+ {c:"ops",q:"Which countries take part in Exercise Pitch Black, forming red and blue teams?",o:["Only Australia and the UK","France, Singapore, Malaysia, Thailand, New Zealand, Australia, US, UK","Only NATO members","Only Five Eyes nations"],a:1},
+
+ {c:"aircraft",q:"How many Voyager aircraft does the RAF operate?",o:["9","14","22","37"],a:1},
+ {c:"aircraft",q:"How many A400M aircraft does the RAF operate?",o:["9","14","22","37"],a:2},
+ {c:"aircraft",q:"How many C-17 aircraft does the RAF operate?",o:["2","9","14","22"],a:1},
+ {c:"aircraft",q:"How long is Poseidon OCU training?",o:["21 weeks","26 weeks","27 weeks 3 days","32 weeks"],a:2},
+ {c:"aircraft",q:"How many Wedgetail aircraft are currently in service, and how many more are on order?",o:["1 in service, 2 on order","2 in service, 1 on order","3 in service, none on order","0 in service, 3 on order"],a:0},
+ {c:"aircraft",q:"How long is Shadow OCU training?",o:["21 weeks","26 weeks","32 weeks","38 weeks"],a:1},
+ {c:"aircraft",q:"How long is Rivet Joint OCU training?",o:["21 weeks","26 weeks","32 weeks","36 weeks"],a:2},
+ {c:"aircraft",q:"How many Protector aircraft are in service, and how many more are on order?",o:["10 in service, 6 on order","6 in service, 10 on order","8 in service, none on order","13 in service, 31 on order"],a:0},
+ {c:"aircraft",q:"Roughly how many Lightning (F-35B) aircraft does the RAF operate?",o:["~15","~25","~40","~137"],a:2},
+ {c:"aircraft",q:"How many Chinooks are currently operational, and what's the eventual stabilised total?",o:["37 now, stabilising around 51","51 now, stabilising around 37","14 now, stabilising around 37","28 now, stabilising around 60"],a:0},
+ {c:"aircraft",q:"On which aircraft do Fast Jet and Multi-Engine trainees fly their lead-in training?",o:["Texan","Hawk","Prefect","Juno"],a:2},
+ {c:"aircraft",q:"Which aircraft is used for both Advanced Rotary Training and Maritime Training?",o:["Juno","Jupiter","Texan","Prefect"],a:1},
+
+ {c:"stations",q:"Which station is a forward mounting base for Middle East operations and hosts Operation SHADER?",o:["Akrotiri","Gibraltar","Ascension Island","Mount Pleasant"],a:0},
+ {c:"stations",q:"Which station acts as a staging post for flights to the Falklands?",o:["Gibraltar","Ascension Island","Akrotiri","Northolt"],a:1},
+ {c:"stations",q:"Which station shares its runway with civilian flights and supports major NATO exercises?",o:["Gibraltar","Mount Pleasant","Akrotiri","Boscombe Down"],a:0},
+ {c:"stations",q:"Which station hosts the National Police Air Service and Thames Air Ambulance?",o:["Odiham","Benson","Shawbury","Wittering"],a:1},
+ {c:"stations",q:"Which organisation runs testing facilities and the test pilot school at Boscombe Down?",o:["QinetiQ","BAE Systems","The Met Office","NATS"],a:0},
+ {c:"stations",q:"Which station is home to the RAF Regiment and RAF Police?",o:["Honington","Halton","Digby","Cosford"],a:0},
+ {c:"stations",q:"Which station is the preferred site for deployed exercises due to its proximity to Spadeadam, Otterburn and Catterick?",o:["Leeming","Leuchars","Valley","Coningsby"],a:0},
+ {c:"stations",q:"Which station acts as a relief airfield for Lossiemouth?",o:["Leuchars","Leeming","Kinloss","Boulmer"],a:0},
+ {c:"stations",q:"Which station hosts 1 TS helicopter training and the Defence College of Air and Space Operations?",o:["Shawbury","Valley","Benson","Odiham"],a:0},
+ {c:"stations",q:"Which station is home to the Defence SERE Training Organisation?",o:["St Mawgan","Henlow","Cosford","Halton"],a:0},
+ {c:"stations",q:"Which station is home to 2FTS and gliding for the RAFAC?",o:["Syerston","Woodvale","Wittering","Cranwell"],a:0},
+ {c:"stations",q:"Which station hosts STRATCOM and the National Centre for Geospatial Intelligence?",o:["Wyton","Digby","Fylingdales","Boulmer"],a:0},
+
+ {c:"role",q:"How is the RAF's overall role best summarised?",o:["Defending UK skies and projecting British power and influence abroad","Providing only humanitarian aid","Training foreign air forces exclusively","Domestic air traffic control only"],a:0},
+ {c:"role",q:"Which RAF role pillar involves compiling a Recognised Air Picture (RAP)?",o:["Deliver aid","Watch the skies","Work in partnership","Combat cyber threats"],a:1},
+ {c:"role",q:"Which RAF role pillar involves using ISR to identify and manage threats before they materialise?",o:["Respond to threats","Prevent conflict","Deliver aid","Combat cyber threats"],a:1},
+ {c:"role",q:"On how many continents does the RAF currently operate, according to the notes?",o:["2","3","4","6"],a:2},
+ {c:"role",q:"Which RAF role pillar covers joint action with the Royal Navy and Army?",o:["Work in partnership","Respond to threats","Watch the skies","Combat cyber threats"],a:0},
+ {c:"role",q:"What kind of roles help post-EFT trainees maintain flying continuity while waiting for further training?",o:["Combat deployments only","Rolling placements such as Project Officer for a Red Arrows Tour","Permanent ground postings","Immediate OCU entry"],a:1},
+];
+
+/* ---- MIOT WEEK-BY-WEEK TIMELINE ---- */
+const MODULES = [
+  {key:"m0", name:"Military Skills Module — Weeks 1–6"},
+  {key:"m1", name:"CLM1 / Dev1 — Weeks 7–12"},
+  {key:"m2", name:"CLM2 / Dev2 — Weeks 13–18"},
+  {key:"m3", name:"Consolidation — Weeks 19–24"},
+];
+
+const WEEKS = [
+ {w:1,m:"m0",title:"Arrival & Induction",short:"Attestation, kitting, fitness test, initial briefs.",detail:"Arrival, attestation, kitting and the initial fitness test. Briefs cover human factors, health & safety, fire safety and similar admin. First taste of Physical Training (PT), General Service Knowledge (GSK), the initial drill lesson, RISE, kit prep and the first room/kit inspection."},
+ {w:2,m:"m0",title:"First Aid & Testing",short:"First aid studied and tested; PT/GSK ramps up.",detail:"First aid is studied in sections including practicals and combat first aid, then tested alongside drill. PT and GSK continue daily for the rest of MSM — cardio, circuits, and battle PT using tyres, jerry cans and stretchers."},
+ {w:3,m:"m0",title:"CBRN",short:"Chemical, Biological, Radiological, Nuclear lessons.",detail:"CBRN (Chemical, Biological, Radiological, Nuclear) lessons and first practical exposure, followed by testing."},
+ {w:4,m:"m0",title:"Weapons Handling",short:"L85 IWT and WHT, plus PT/GSK.",detail:"L85 Individual Weapon Training (IWT) and Weapon Handling Test (WHT), continuing alongside PT and GSK."},
+ {w:5,m:"m0",title:"Close Combat & Live Fire",short:"DCCT plus live fire training and testing.",detail:"Deliberate Close Combat Training (DCCT), plus live fire training and testing on the range."},
+ {w:6,m:"m0",title:"Exercise Phoenix Edge",short:"3-day validation exercise on a simulated airfield.",detail:"Exercise Phoenix Edge: a 3-day exercise on a simulated airfield (Barkston Heath) validating force protection skills — skill at arms, CBRN, fieldcraft, drills and first aid are constantly assessed, along with individual fieldcraft (target indication, reaction to effective fire) and minor tactics for patrols under fire. The final day rotates cadets through minor battle exercise scenarios testing everything learned in Module 1. The week also includes a practice dining-in night, the RAF Fitness Test (RAFFT), and GSK/other exams."},
+ {w:7,m:"m1",title:"Introduction to CLM",short:"Line management, goal setting, mission command basics.",detail:"Arrival of currently-serving personnel. Introduction to Command, Leadership and Management (CLM) and line management: goal setting, briefing, decision making, problem management, mission command and planning fundamentals — this continues into Week 2. PT and GSK continue."},
+ {w:8,m:"m1",title:"Exercise PLE1",short:"Personal Leadership Exercise 1 — first time leading a team.",detail:"Personal Leadership Exercise 1 (PLE1): a field setting giving the first experience of leading teams, developing foundational decision making, communication and teamwork under pressure. Later PLEs become progressively more complex."},
+ {w:9,m:"m1",title:"Exercise Dynamic Edge",short:"3-day field exercise rehearsing Eagle's Edge.",detail:"Exercise Dynamic Edge: a 3-day field exercise acting as a rehearsal for the 'actual' deployment in Eagle's Edge. Tests CLM skills founded on leadership theory, practising command of small teams while carrying out the commander's intent in a complex ground environment."},
+ {w:10,m:"m1",title:"Planning & Feedback",short:"Orders framework and performance feedback.",detail:"Further work on the planning and orders framework, plus individual performance feedback."},
+ {w:11,m:"m1",title:"Exercise Eagle's Edge",short:"6-day CLM exercise — Dynamic Edge intensified.",detail:"Exercise Eagle's Edge: a 6-day CLM exercise — essentially Dynamic Edge 'dialled up to 11' — honing everything learned so far in an ever-changing, hostile environment. Longer leads and higher intensity, with an introduction to junior officer planning requirements. Supported by Chinooks from 18 Sqn Odiham for troop movement/patrol insertion and JTACs from the Coningsby Air-Land Integration Cell — most cadets' first exposure to military flying and enablers. Debriefs are staff-facilitated but student-conducted."},
+ {w:12,m:"m1",title:"Welfare & Review",short:"Welfare, line management, mid-module review.",detail:"Welfare and line management lessons, performance feedback, and a mid-module review closing out CLM1."},
+ {w:13,m:"m2",title:"Move to CHOM + RRC Crickhowell",short:"Single rooms, blues; Adventure Training in Brecon Beacons.",detail:"Cadets move into CHOM (single-occupancy rooms, blues/No.2 uniform). Week 1 is spent at the Robson Resilience Centre (RRC) Crickhowell doing Adventure Training in the Brecon Beacons — developing leadership and teamwork, promoting fitness, and providing a break from routine."},
+ {w:14,m:"m2",title:"Command & Air Functions",short:"Problem management, Command & Air Functions 1-9, sword drill.",detail:"Problem management lessons, Command and Air Functions 1–9 (covering branches and holds), and sword drill is introduced."},
+ {w:15,m:"m2",title:"Carousel: Line Management",short:"Responsibilities, discipline, military law, interviewing.",detail:"One third of the carousel: Line Management week — responsibilities, report writing, discipline, military law, ethical decision-making, interview techniques, and service writing/verbal skills. (From Week 3 the course splits into thirds and rotates through this, Welfare/Care in Leadership, and FAC2 in varying order.)"},
+ {w:16,m:"m2",title:"Carousel: Welfare & Care in Leadership",short:"Padre-led: stress, conflict, mental health & wellbeing.",detail:"Another third of the carousel: Welfare Management and Care in Leadership, delivered by padres — covering stress management, conflict management, and mental health and wellbeing."},
+ {w:17,m:"m2",title:"Carousel: FAC2",short:"Foundational Air Command & Control — planning week.",detail:"The final third of the carousel: Foundational Air Command and Control (FAC2), an operational and strategic planning week."},
+ {w:18,m:"m2",title:"Exercise Commander's Edge",short:"4-day HQ simulation applying AC2.",detail:"Exercise Commander's Edge: a 4-day exercise simulating work in an HQ rather than the field, learning to apply AC2 practically. Contains multiple jobs — intelligence, operations, etc. — followed by performance feedback, closing CLM2."},
+ {w:19,m:"m3",title:"Exercise First Week",short:"Office management simulator of a first posting.",detail:"Exercise First Week: an office management simulator of the first week on a hold or first posting after Phase 2 training. Typically includes a welfare or discipline case — the culmination of CLM1, welfare and line management lessons."},
+ {w:20,m:"m3",title:"Exercise Highland Edge",short:"Week-long AT detachment in the Scottish Highlands.",detail:"Exercise Highland Edge at RRC Grantown-on-Spey in the Scottish Highlands — a week-long Adventure Training detachment including a 2.5-day leadership exercise. An extended version of RRC Crickhowell, testing leadership in austere conditions and physical resilience — the culmination of PT and CLM1."},
+ {w:21,m:"m3",title:"Exercise Astra Edge",short:"AC2 exercise on a deployed expeditionary air wing HQ.",detail:"Exercise Astra Edge: an AC2-based exercise in a deployed scenario — an HQ on an expeditionary air wing. An extended version of Commander's Edge, culminating planning and AC2 training."},
+ {w:22,m:"m3",title:"A&SP Viva & Exams",short:"Verbal presentation, point brief, written exams.",detail:"Air & Space Power (A&SP) and Effective Communications Verbal Presentation (VIVA format): a point brief and oral examination, culminating A&SP lessons and defence writing, alongside other written exams."},
+ {w:23,m:"m3",title:"THE TELL & Champagne Tuesday",short:"Final assessments, pass/fail result, celebration.",detail:"An ultimate challenge battle PT session, then final staff assessments and THE TELL — being told whether you've passed MIOT, or whether remedial training is required (an individual development plan and a three-week refinement course, or in extreme cases re-flighting to CLM2, CLM1 or even MSM). Everyone who passed celebrates on 'Champagne Tuesday' and prepares for graduation."},
+ {w:24,m:"m3",title:"Graduation",short:"Grad!",detail:"Graduation week."},
+];
+
+/* ---- MIOT EXERCISES (in-course) ---- */
+const MIOT_EX = [
+ {name:"Phoenix Edge", when:"MSM · Week 6", length:"3 days", loc:"Simulated airfield (Barkston Heath)", what:"Validates force protection skills gained across Module 1 — skill at arms, CBRN, fieldcraft and drills, and first aid are constantly assessed. Individual fieldcraft (target indication, reaction to effective fire) and minor tactics for a patrol under fire are taught. The final day rotates cadets through minor battle exercise scenarios testing everything from the module.", learn:"That you can apply every force-protection skill from MSM — skill at arms, CBRN, fieldcraft and first aid — together, under pressure, in a deployed patrol scenario."},
+ {name:"Dynamic Edge", when:"CLM1 · Week 3", length:"3 days", loc:"Field", what:"A rehearsal deployment ahead of Eagle's Edge. Tests CLM skills founded on leadership theory — practising command of small teams while carrying out the commander's intent in a complex ground environment.", learn:"Foundational command and planning experience: how to carry out a commander's intent with a small team, ahead of the more intense Eagle's Edge."},
+ {name:"Eagle's Edge", when:"CLM1 · Week 5", length:"6 days", loc:"Field (complex ground environment)", what:"Dynamic Edge intensified — longer leads, higher intensity, in an ever-changing hostile environment. Introduces junior-officer planning requirements. Supported by Chinooks (18 Sqn Odiham) for troop movement/insertion and JTACs (Coningsby Air-Land Integration Cell) — most cadets' first exposure to military flying and enablers. Debriefs are staff-facilitated but student-conducted.", learn:"How to sustain command under prolonged pressure, apply junior-officer planning, and self-assess through student-conducted debriefs — plus first exposure to enablers like Chinooks and JTACs."},
+ {name:"Commander's Edge", when:"CLM2 · Week 6", length:"4 days", loc:"Simulated HQ", what:"Simulates working in an HQ rather than the field, applying Air Command & Control (AC2) practically across multiple jobs — intelligence, operations, etc. Ends with performance feedback.", learn:"How to apply AC2 theory practically inside a headquarters, rotating through different staff jobs rather than commanding in the field."},
+ {name:"First Week", when:"Consolidation · Week 1", length:"~1 week", loc:"Office management simulator", what:"Simulates the first week on a hold or first posting after Phase 2. Typically features a welfare or discipline case, drawing together CLM1, welfare and line management lessons.", learn:"How to handle real administrative, welfare and discipline responsibilities as a junior officer arriving at a new unit."},
+ {name:"Highland Edge", when:"Consolidation · Week 2", length:"1 week (incl. 2.5-day leadership ex)", loc:"RRC Grantown-on-Spey, Scottish Highlands", what:"An extended version of RRC Crickhowell — Adventure Training plus a 2.5-day leadership exercise testing leadership in austere conditions and physical resilience; culminates PT and CLM1.", learn:"Whether your leadership style holds up in demanding physical and environmental conditions — the culmination of PT and CLM1."},
+ {name:"Astra Edge", when:"Consolidation · Week 3", length:"Extended (multi-day)", loc:"Deployed HQ on an expeditionary air wing", what:"An extended version of Commander's Edge in a deployed scenario, culminating planning and Air Command & Control training.", learn:"How to apply planning and AC2 skills to a larger, more complex deployed scenario — the culmination of all planning and AC2 training on the course."},
+];
+
+/* ---- RAF OPERATIONS / NATO / INTERNATIONAL EXERCISES (real-world) ---- */
+const OPS = [
+ {name:"Quick Reaction Alert (QRA)", tag:"Standing Operation", what:"The RAF's ongoing commitment to protecting UK and allied airspace. A potential threat is detected at the Control and Reporting Centre (RAF Boulmer) using radar, civil ATC and intel to build a Recognised Air Picture with NASOC (High Wycombe). If the threat is sufficient, Typhoons are scrambled from Lossiemouth (with Coningsby jets standing by and Voyagers on standby at Brize), the threat is escorted out of UK airspace, and the jets return to Lossiemouth."},
+ {name:"Operation SHADER", tag:"Active since 9 Sep 2014", what:"The RAF's ongoing commitment to the international coalition combating ISIL/Daesh across Iraq, Libya, Lebanon and Eastern Syria — providing humanitarian aid, ISR and airstrikes."},
+ {name:"Operation BILOXI / AZOTIZE", tag:"NATO eastern flank", what:"Rotates between the two — an air policing commitment to NATO's eastern flank. Biloxi covers Romania in the south, Azotize covers the Baltics in the north."},
+ {name:"South Atlantic Island Operations", tag:"Standing Operation", what:"Ongoing RAF air defence and transport support in the South Atlantic, primarily flown out of Mount Pleasant, Falklands."},
+];
+const NATO_OPS = [
+ {name:"NATO Mission Iraq (NMI)", tag:"Since 2018, Baghdad", what:"A non-combat advisory and capacity-building mission, coordinating with the EU, UN and the anti-ISIS coalition to strengthen Iraqi security institutions so Iraq can prevent ISIS's return, fight terrorism and stabilise the country. Scope increased in 2021 and 2023."},
+ {name:"Kosovo Peacekeeping (KFOR)", tag:"~4,500 troops, since 1999", what:"A peacekeeping force maintaining a safe and secure environment for all people and communities in Kosovo since NATO's 1999 intervention to end the violence and humanitarian disaster there."},
+ {name:"Sea Guardian", tag:"Mediterranean", what:"Successor to Active Endeavour. Three main tasks: maritime security capacity-building, situational awareness, and counterterrorism — 5–6 focused operations a year using sea, air, submarine and other assets, plus port visits to non-NATO countries."},
+ {name:"Aegean Activity", tag:"Migrant crisis response", what:"NATO ships conduct ISR and monitor crossings in the Aegean Sea to assist with the migrant crisis."},
+ {name:"Active Fence", tag:"Turkey", what:"Defence of Turkey against Syrian missile threats."},
+ {name:"Eastern Sentry", tag:"NATO eastern flank", what:"Increases NATO capacity on the eastern flank — air policing, ground and maritime presence — particularly to prevent Russian drone incursions."},
+ {name:"Baltic Sentry", tag:"Baltic Sea", what:"Protection of seabed infrastructure in the Baltic Sea and defence against Russia's shadow fleet."},
+];
+const INTL_EX = [
+ {name:"Exercise Soaring Falcon", tag:"Annual, Qatar", what:"A series of regular deployments with the Qatari Emiri Air Force building interoperability and developing capabilities. 11 and 12 Sqn are shared with the QEAF."},
+ {name:"Exercise Magic Carpet", tag:"2 weeks, Oman", what:"A flying programme strengthening the relationship with the Omani Air Force — Typhoons and Voyagers deploy on air-to-ground and air-to-air missions to practice scenarios and develop essential skills."},
+ {name:"Exercise Bersama Lima", tag:"FPDA, Malaysia", what:"Training with FPDA allies (New Zealand, UK, Australia, Singapore, Malaysia) — joint and combined operations practising strategic coordination and real-time communication across air, land and sea. 5th-gen aircraft fly alongside Voyagers and A400Ms."},
+ {name:"Exercise Pitch Black", tag:"Biennial, Northern Australia", what:"Practises air-to-air refuelling and interoperability with the RAAF, plus offensive/defensive counter-air combat in a simulated war environment, in low-light conditions. France, Singapore, Malaysia, Thailand, New Zealand, Australia, the US and UK take part, forming red and blue teams."},
+ {name:"Exercise Austral Endurance", tag:"Annual, Antarctic support", what:"Supports the British Antarctic Survey with airdrop resupply missions from Mount Pleasant, simplifying the season's civilian logistics chain and training crews on long-range stores insertion for future humanitarian missions."},
+ {name:"Arctic Challenge", tag:"Biennial, High North", what:"Europe's largest air power exercise, hosted by Norway, Sweden and Finland with many NATO allies — enhances large-scale cross-border readiness in the High North, focusing on interoperability and advanced fighter integration (e.g. F-35)."},
+ {name:"Red Flag", tag:"2 weeks, several times/year, Nebraska (USA)", what:"The largest high-intensity air warfighting exercise in the world, with RAF aircraft training alongside the Royal Australian Air Force and other NATO partners."},
+ {name:"Virtual Flag", tag:"Kirtland AFB, New Mexico", what:"Training in virtual battlefield scenarios covering the full spectrum of air, land, surface, space and cyber warfighting by NATO nations."},
+];
+
+/* ---- PHASE 2/3 PIPELINES ---- */
+const PIPE_COMMON = [
+ {step:"Aviation Medical Training", meta:"2 days · RAF Henlow", detail:"Teaches the limitations of the human body — visual limitations, orientation problems, and learning not to trust your senses. Anthropometric measurements confirm cockpit fit; eyesight and hearing are tested. Includes chamber rapid decompression (2–12k) and scenario-based hypoxia and disorientation practicals."},
+ {step:"Centrifuge Training", meta:"1 day · RAF Cranwell", detail:"Trainees are subjected to G-force appropriate to the Prefect/Tutor, and taught breathing techniques and muscle tensing to withstand it."},
+ {step:"Crew Resource Management (CRM)", meta:"2 days · RAF Cranwell", detail:"A systematic training approach using non-technical skills — communication, leadership, teamwork, decision-making — to optimise all available resources for safer, more efficient flight, focusing on managing human error and crew coordination."},
+ {step:"Permissive Land Survival Training", meta:"5 days · RAF Cranwell", detail:"Field training for surviving in areas of low threat with some freedom to move and access resources — non-tactical, essentially hardcore camping."},
+ {step:"Military Aviation Ground School (MAGS)", meta:"5.6 weeks · 3FTS, Cranwell", detail:"Classroom-based teaching giving an academic grounding in flying theory, principles and procedures, using aircraft, simulators and training devices. Covers 11 subjects: flight regulations, flight planning, theory of flight, communications & electronic warfare, aircraft systems, airmanship/flight safety/emergency procedures, recognition, navigation theory, and aviation weather (run by the Met Office)."},
+ {step:"Elementary Flying Training (EFT)", meta:"14.7 weeks · 57 Sqn, Cranwell/Barkston Heath", detail:"33 hours synthetic (simulator) training, 27 hours live flying. Teaches basic aircraft handling, pilot navigation, and instrument/low flying. First solo flight is flown on the Prefect. On completion, trainees are streamed into RPAS, Combat Air, Multi-Engine, or Rotary Wing."},
+];
+const PIPE_FASTJET = [
+ {step:"Aviation Medical Training (repeat)", meta:"3 days · RAF Henlow", detail:"Anthropometrics reconfirmed for ejection safety; further decompression and hypoxia exposure."},
+ {step:"Centrifuge Training", meta:"2 days · RAF Cranwell", detail:"Higher G-forces applicable to the high manoeuvrability of fast jets."},
+ {step:"CRM Training", meta:"3 days · RAF Cranwell", detail:"Further crew resource management training."},
+ {step:"Aviation Maritime Survival Training", meta:"3 days · RAF St Mawgan", detail:"Prepares aircrew for water landings — life rafts, cold water and emergency equipment drills covering escape, raft management and recovery (incl. helicopter winching)."},
+ {step:"Fast Jet Lead-In Training", meta:"11.7 weeks · 57 Sqn, Cranwell (Prefect)", detail:"12 hours synthetic / 31 hours live flying. Teaches formation flying and more advanced navigation."},
+ {step:"Basic Flying Training", meta:"36 weeks · 72 Sqn, RAF Valley (Texan)", detail:"64 hours synthetic / 46 hours live flying."},
+ {step:"Fast Jet Training", meta:"24.7 weeks · 25 Sqn, RAF Valley (Hawk)", detail:"47 hours synthetic / 46 hours live flying."},
+ {step:"Advanced Fast Jet Training", meta:"25.1 weeks · 4 Sqn, RAF Valley (Hawk)", detail:"The tactical and weapons phase — the final stage before OCU. 33 hours synthetic / 38 hours live flying."},
+];
+const PIPE_MULTIENGINE = [
+ {step:"Aviation Medical Training (repeat)", meta:"3 days · RAF Henlow", detail:"Anthropometrics reconfirmed for cockpit fit; further decompression and hypoxia exposure."},
+ {step:"CRM Training", meta:"3 days · RAF Cranwell", detail:"Further crew resource management training."},
+ {step:"Aviation Maritime Survival Training", meta:"3 days · RAF St Mawgan", detail:"Water landing preparation — life rafts, cold water, emergency equipment, escape, raft management and winching recovery."},
+ {step:"Multi-Engine Lead-In Training", meta:"7.6 weeks · 57 Sqn, Cranwell (Prefect)", detail:"21 hours synthetic / 14 hours live flying — formation flying and advanced navigation. A similar but more intense course than the Fast Jet version; Rotary Wing pilots skip this stage."},
+ {step:"Multi-Engine Pilot Training", meta:"38.7 weeks · 45 Sqn, Cranwell", detail:"107 hours synthetic / 53 hours live flying. Pilots and rear crew train together with the squadron."},
+];
+const PIPE_ROTARY = [
+ {step:"Aviation Medical Training (repeat)", meta:"3 days · RAF Henlow", detail:"Anthropometrics reconfirmed for cockpit fit; further decompression and hypoxia exposure."},
+ {step:"CRM Training", meta:"3 days · RAF Cranwell", detail:"Further crew resource management training."},
+ {step:"Aviation Maritime Survival Training", meta:"3 days · RAF St Mawgan", detail:"Water landing preparation — life rafts, cold water, emergency equipment, escape, raft management and winching recovery."},
+ {step:"Dunker Training", meta:"1 day · RNAS Yeovilton", detail:"Underwater escape training (HUET) — theory covers the requirement, exit procedures and hazards; practicals progress: submerged/daylight, submerged/inverted/daylight, submerged/inverted/twilight, submerged/inverted/darkness."},
+ {step:"Basic Rotary Training", meta:"25 weeks · 660 Sqn AAC or 705 Naval Air Sqn, RAF Shawbury (Juno)", detail:"48 hours synthetic / 50 hours live flying."},
+ {step:"Advanced Rotary Training (Support Helicopter)", meta:"24 weeks · 60 Sqn, RAF Shawbury (Juno & Jupiter)", detail:"46 hours synthetic / 50 hours live flying. Teaches multi-crew and advanced flying techniques."},
+ {step:"Maritime Training (Support Helicopter)", meta:"6 weeks · 202 Sqn, RAF Valley (Jupiter)", detail:"10 hours live flying. Provides mountain, maritime and SAR training to helicopter aircrew."},
+];
+const PIPE_RPAS = [
+ {step:"Streaming to RPAS", meta:"After EFT", detail:"Following completion of Elementary Flying Training, trainee pilots streamed to RPAS move into their specialisation and complete further training on their front-line aircraft type."},
+];
+const PIPELINES = {
+  common: {label:"Pre-Streaming (Common)", steps:PIPE_COMMON},
+  fastjet: {label:"Fast Jet", steps:PIPE_FASTJET},
+  multiengine: {label:"Multi-Engine", steps:PIPE_MULTIENGINE},
+  rotary: {label:"Rotary Wing", steps:PIPE_ROTARY},
+  rpas: {label:"RPAS", steps:PIPE_RPAS},
+};
+
+/* ---- PHASE 3 OCU / AIRCRAFT ---- */
+const AIRCRAFT = [
+ {force:"Air Mobility Force", name:"Voyager", role:"Air-to-air refuelling & strategic/tactical transport", qty:"14x", sqns:"10 & 101 Sqn, RAF Brize Norton (+206 T&E)", ocu:"22 weeks · 10 Sqn, Brize Norton"},
+ {force:"Air Mobility Force", name:"A400M", role:"Tactical air transport", qty:"22x", sqns:"30 & 70 Sqn, RAF Brize Norton (+24 OCU & 206 T&E)", ocu:"30 weeks · 24 Sqn, Brize Norton"},
+ {force:"Air Mobility Force", name:"C-17 Globemaster", role:"Strategic airlift", qty:"9x", sqns:"99 Sqn, RAF Brize Norton (+24 OCU & 206 T&E)", ocu:"24 weeks · 24 Sqn, Brize Norton"},
+ {force:"Air Mobility Force", name:"Envoy", role:"VIP / head-of-state transport", qty:"2x", sqns:"32 (The Royal) Sqn, RAF Northolt (+206 T&E)", ocu:"No OCU"},
+ {force:"ISTAR Force", name:"Poseidon", role:"Maritime patrol / anti-submarine warfare", qty:"9x", sqns:"120 & 201 Sqn, RAF Lossiemouth (+56 T&E)", ocu:"27 weeks 3 days · 42 Sqn, Lossiemouth"},
+ {force:"ISTAR Force", name:"Wedgetail", role:"Airborne early warning", qty:"1x (2x on order)", sqns:"8 Sqn, RAF Lossiemouth", ocu:"Length unknown · 42 Sqn, Lossiemouth"},
+ {force:"ISTAR Force", name:"Shadow", role:"Intelligence, surveillance & reconnaissance", qty:"8x", sqns:"14 Sqn, RAF Waddington (+56 T&E)", ocu:"26 weeks · 54 Sqn, Waddington"},
+ {force:"ISTAR Force", name:"Rivet Joint", role:"Signals intelligence", qty:"3x", sqns:"51 Sqn, RAF Waddington", ocu:"32 weeks · 54 Sqn, Waddington"},
+ {force:"ISTAR Force", name:"Protector", role:"RPAS ISR / strike", qty:"10x (6x on order)", sqns:"13 & 31 Sqn, RAF Waddington", ocu:"21 weeks · 54 Sqn, Waddington"},
+ {force:"Combat Air Force", name:"Lightning (F-35B)", role:"5th-gen multirole stealth fighter", qty:"~40x (15x more planned by 2033)", sqns:"617 Sqn, RAF Marham (T&E: 17 Sqn, Edwards AFB)", ocu:"36 weeks · 207 Sqn, Marham"},
+ {force:"Combat Air Force", name:"Typhoon", role:"QRA / multirole fighter", qty:"137x", sqns:"1, 2, 6, 9 Sqn (Lossiemouth); 3, 11, 12 Joint UK-Qatar Sqn (Coningsby) +41 T&E", ocu:"38 weeks · 29 Sqn, Coningsby"},
+ {force:"Rotary Wing", name:"Chinook", role:"Heavy-lift support helicopter", qty:"37x operational (14x Extended Range on order for 2027, stabilising ~51x)", sqns:"7, 18, 27 Sqn, RAF Odiham", ocu:"36 weeks · 28 Sqn, Benson"},
+];
+
+const TRAINER_AIRCRAFT = [
+ {name:"Prefect", role:"Elementary/lead-in trainer used for first solo and formation flying", used:"EFT (57 Sqn Cranwell/Barkston Heath); Fast Jet & Multi-Engine lead-in (57 Sqn Cranwell); also 16 Sqn at Wittering — unclear if actively flown there or reserved for UAS."},
+ {name:"Tutor", role:"Elementary trainer, alternative to Prefect", used:"Referenced alongside the Prefect for centrifuge G-force calibration; associated with 16 Sqn Wittering."},
+ {name:"Texan", role:"Basic Fast Jet trainer", used:"Basic Flying Training, 72 Sqn RAF Valley."},
+ {name:"Hawk", role:"Fast Jet / advanced weapons trainer", used:"Fast Jet Training (25 Sqn) and Advanced Fast Jet Training (4 Sqn), both RAF Valley."},
+ {name:"Juno", role:"Basic rotary trainer", used:"Basic Rotary Training (660 Sqn AAC / 705 Naval Air Sqn) and Advanced Rotary Training, RAF Shawbury."},
+ {name:"Jupiter", role:"Advanced/maritime rotary trainer", used:"Advanced Rotary Training (60 Sqn Shawbury) and Maritime Training (202 Sqn Valley)."},
+];
+
+/* ---- RAF STATIONS ---- */
+const STATIONS = [
+ {region:"Overseas", name:"Akrotiri", detail:"Joint operating base supporting ongoing operations and sovereign base areas in the region; forward mounting base for Middle East operations and fast jet training. Jupiter helicopters provide SAR and firefighting. Home to Operation SHADER."},
+ {region:"Overseas", name:"Ascension Island", detail:"Deters aggression against UK South Atlantic overseas territories; a staging post for flights to the Falklands."},
+ {region:"Overseas", name:"Gibraltar", detail:"Staging post for aircraft on operations and a supporting base for major NATO exercises; shares its runway with civilian flights (terminal on the north side)."},
+ {region:"Overseas", name:"Mount Pleasant (Falklands)", detail:"4x Typhoons, a Voyager, Chinooks and an A400M stationed here, providing QRA in the South Atlantic."},
+ {region:"Domestic", name:"Benson", detail:"Chinooks operate from here; Joint Aviation Command is stationed here. Trains crew for Jupiter deployments in Cyprus and Brunei. Hosts the National Police Air Service and Thames Air Ambulance."},
+ {region:"Domestic", name:"Boscombe Down", detail:"Run by QinetiQ — testing facilities and the test pilot school."},
+ {region:"Domestic", name:"Boulmer", detail:"Detects aircraft; home to the air surveillance and control system used to defend UK airspace."},
+ {region:"Domestic", name:"Brize Norton", detail:"The RAF's largest base — an air mobility hub for strategic/tactical air transport and air-to-air refuelling (Voyager, A400M, C-17)."},
+ {region:"Domestic", name:"Coningsby", detail:"QRA station, home to 2 Typhoon squadrons and Typhoon training; also home to the Battle of Britain Memorial Flight (BBMF)."},
+ {region:"Domestic", name:"Cosford", detail:"A major part of the Defence College of Technical Training — engineers etc. are trained here."},
+ {region:"Domestic", name:"Cranwell", detail:"Home of MIOT, RAF recruitment, HQ Air Cadets, and Central, 3 and 6 Flying Training Schools."},
+ {region:"Domestic", name:"Digby", detail:"Cyber reserve and signals units."},
+ {region:"Domestic", name:"Fylingdales", detail:"Ballistic missile early warning, part of the US early warning system (SSPAR-type radar); space surveillance and debris tracking."},
+ {region:"Domestic", name:"Halton", detail:"BRTC and DESNCO training."},
+ {region:"Domestic", name:"Henlow", detail:"Forensics teams and the Centre of Aviation Medicine."},
+ {region:"Domestic", name:"High Wycombe", detail:"HQ Air Command and all group commands; home to the National Air and Space Operations Centre, which scrambles Typhoons for QRA."},
+ {region:"Domestic", name:"Honington", detail:"Home to the RAF Regiment and RAF Police — initial and further training for the Regiment."},
+ {region:"Domestic", name:"Leeming", detail:"Trains, delivers and supports Expeditionary Air Wings; close to Spadeadam, Otterburn and Catterick, making it the preferred site for deployed exercises and detachments."},
+ {region:"Domestic", name:"Leuchars", detail:"Relief airfield for Lossiemouth."},
+ {region:"Domestic", name:"Lossiemouth", detail:"QRA and North Sea ISR — home to Typhoon and Poseidon."},
+ {region:"Domestic", name:"Marham", detail:"F-35 (Lightning) base."},
+ {region:"Domestic", name:"Northolt", detail:"A strategic London site flying the Envoy — the airport for transporting heads of state and VIPs; home to The Royal and King's Colour squadrons."},
+ {region:"Domestic", name:"Odiham", detail:"Home of the Chinook force."},
+ {region:"Domestic", name:"Shawbury", detail:"1 TS helicopter training; the Defence College of Air and Space Operations."},
+ {region:"Domestic", name:"Spadeadam", detail:"A 9,600-acre Electronic Warfare Tactics facility where aircrews practise manoeuvres and tactics against a variety of contemporary threats."},
+ {region:"Domestic", name:"St Mawgan", detail:"Defence SERE Training Organisation; provides some Phase 2 training (maritime survival)."},
+ {region:"Domestic", name:"Syerston", detail:"Home to 2FTS, gliding for the RAFAC and non-aircrew."},
+ {region:"Domestic", name:"Valley", detail:"4FTS, fast jet training; also home to a mountain rescue service (also at Lossiemouth and Leeming)."},
+ {region:"Domestic", name:"Waddington", detail:"ISTAR hub — the Air Warfare Centre provides intelligence to commanders; also home to RAFAT (the Red Arrows)."},
+ {region:"Domestic", name:"Wittering", detail:"Part of 3FTS, can be used for EFT; UAS and AEF for cadets; Support Force HQ; 85 Expeditionary Logistics Wing and 42 Expeditionary Support Wing."},
+ {region:"Domestic", name:"Woodvale", detail:"UAS and AEF."},
+ {region:"Domestic", name:"Wyton", detail:"STRATCOM station and home to the National Centre for Geospatial Intelligence; MoD Police HQ; Defence Infrastructure Organisation regional HQ."},
+ {region:"Domestic", name:"Swanwick (78 Sqn)", detail:"Part of the AC2 force, inside the London Area Control Centre at NATS — supports military and civilian flights across the UK Flight Info Region. The Distress and Diversion cell handles aircraft in distress; the Military Airspace Management Cell manages low flying and airspace segregation for training. A resilience backup to sister Sqn 19 at Boulmer."},
+];
+
+/* ---- JDP 0-30 AIR POWER (structured) ---- */
+const AIR_DEFINITION = "\"The fundamental purpose of military air power is achieving mastery of the air.\" Air power itself is defined as \u201cthe ability to use air capabilities in and from the air, to influence the behaviour of actors and the course of events.\u201d";
+
+const AIR_CHARACTERISTICS = [
+ {name:"Height", detail:"Enables observation and delivery of activities in land and maritime environments. Moving in 3D gives better survivability than the largely 2D sea and land domains (though land does offer vantage points)."},
+ {name:"Speed", detail:"Allows rapid, responsive projection of power, completing missions quickly and generating tempo — doing one thing after another, staying a step ahead, and exploiting time to pressure adversaries while under little pressure yourself. Tactically, high speed reduces exposure to fire and increases survivability; low speed extends loiter time, useful for surveillance, adapting to changing conditions, striking time-sensitive targets, and suppressing mobile air defences before they can move."},
+ {name:"Reach", detail:"Enables actors, adversaries and enemies to be influenced regardless of location. Air covers 100% of the world's surface, unimpeded by terrain, allowing distant or isolated targets to be prosecuted and restrictions such as minefields to be circumvented (though areas can still be denied, e.g. through air defence)."},
+ {name:"Agility", detail:"A combination of responsiveness, adaptability, flexibility and resilience — amplified by the multi-role nature of many modern platforms. Agility lets air power move quickly between strategic, operational and tactical levels (e.g. shifting from strategic bombing to tactical CAS), sometimes within the same mission, and act as a manoeuvre force in its own right."},
+ {name:"Ubiquity", detail:"The combination of height, speed, reach and agility means threats can be posed or countered across a wide area, with far fewer constraints than in the land and maritime environments."},
+ {name:"Concentration", detail:"Speed, reach and agility let air power concentrate force in time and space when and where required. Precision weaponry concentrates effect without needing combat mass — one aircraft can do the job of a hundred men — and the psychological and physical shock of concentrated effects can decisively affect operational outcomes."},
+];
+
+const AIR_LIMITATIONS = [
+ {name:"Impermanence", detail:"Aircraft can't stay airborne forever, and no solution exists to rearm or maintain one in flight, so actions may need repeating. This impermanence can be an advantage, though, avoiding the political/military liabilities of an extended terrestrial presence in a foreign country — air power allows swift, short-term force projection where land power would be slow and arduous."},
+ {name:"Limited payload", detail:"Aircraft carry less than sea or land assets, but this is traded for speed, reach, and the ability to insert into areas surface forces can't access. A small payload delivered swiftly can matter more than a larger one delivered slowly, making air power often the only way to deliver effects fast enough to meet mission needs."},
+ {name:"Fragility", detail:"Aircraft are built as light as possible, carrying little to no armour (armour effective against the threats they face would be impractical), so relatively low battle damage can be catastrophic. This is distinct from vulnerability, though — survivability is instead achieved through height, speed and manoeuvrability."},
+ {name:"Cost", detail:"Cutting-edge aircraft carry a significant financial cost, which must be balanced against the adaptable capabilities on offer. Low-cost UAVs can offer more expendable power for cheap, as seen in Ukraine."},
+ {name:"Basing and Overflight", detail:"Aircraft depend heavily on basing, support and protection; overflight rights to reach a theatre are required by law, and basing/maintenance are needed for operational readiness. The UK's diplomatic influence generally secures these, and carrier-based aircraft offer a workaround, allowing any country bordering an ocean to be struck."},
+ {name:"Weather", detail:"Historically constrained by night and poor weather, though modern technology now lets most military aircraft operate in nearly all conditions — sometimes giving a distinct advantage over an adversary unable to detect aircraft through cloud or at night."},
+];
+
+const AIR_ROLES = [
+ {name:"Control of the Air (CotA)", detail:"Secures freedom of action in the air while limiting an adversary's use of it — protecting assets from attack and enabling freedom of manoeuvre across domains, allowing dominance of the battlefield. Split into Offensive Counter-Air (surface attack, fighter sweep/escort, suppression of enemy air defences, high-value airborne asset attack) and Defensive Counter-Air, which can be active (Detect-Identify-Intercept) or passive (Detect-Camouflage/Conceal/Deceive-Harden/Disperse/Recuperate-Redundancy-Mobility-CBRN)."},
+ {name:"Attack", detail:"Strategic attack, counter-land operations (air interdiction, close air support), and counter-maritime operations (anti-submarine warfare, surface warfare)."},
+ {name:"ISR", detail:"Intelligence follows the PED cycle — Tasking, Collection, Processing, Exploitation, Dissemination — refining information to inform political and military decisions. Surveillance is continuous, systematic observation of a wide area, giving broad warning of adversarial action. Reconnaissance complements this by observing a specific area for a reduced time to gain specific information about specific activities."},
+ {name:"Air Mobility", detail:"Air-to-air refuelling (AAR) and airlift (hub and spoke, airborne operations, medevac, special operations), plus personnel recovery (search and rescue, combat recovery)."},
+];
+
+const RAF_ROLE = [
+ {name:"Overall Role", detail:"Defending the skies of Britain and projecting Britain's power and influence around the world."},
+ {name:"Respond to threats", detail:"The UK and its allies face threats in an uncertain world. QRA is ready to scramble aircraft to intercept threats breaching UK airspace. Combating ISIL is one of the RAF's main objectives."},
+ {name:"Prevent conflict", detail:"Identifying and managing threats before they materialise through ISR. Personnel and aircraft can be rapidly deployed to deter conflict and defeat adversaries if necessary. The RAF currently operates across 4 continents, with major operations in Eastern Europe, the Mediterranean and the South Atlantic — its proximity to unstable regions and potential adversaries provides the air power to curb destabilising behaviour."},
+ {name:"Watch the skies", detail:"Radars, mobile units, aircraft and satellites gather up-to-date information on global air activity. The Air Surveillance and Control Systems Force continuously compiles a Recognised Air Picture (RAP) of the airspace in and around the UK, giving vital early warning of threats such as unauthorised aircraft or missiles. Space is also monitored, tracking debris and potential ballistic missiles."},
+ {name:"Deliver aid", detail:"Military aid to civilian authorities, disaster relief, humanitarian aid, and evacuations."},
+ {name:"Work in partnership", detail:"Joint action with the Royal Navy and Army towards a common goal, plus constant training with NATO and partners. Diplomacy and partnership mean foreign bases can be used, and training other air forces builds their capacity to help the UK."},
+ {name:"Combat cyber threats", detail:"Cyber attacks are a growing threat; RAF cyberspace communications specialists are deployed globally to combat them."},
+ {name:"Challenges in the RAF", detail:"Time away from home on base and deployments, additional duties, discipline, and security."},
+ {name:"Holding & gaining experience", detail:"Examples of 'hold' roles include Project Officer for a Red Arrows Tour, Cultural Support to the Defence Academy, and academic/language courses that build experience valuable to a later career. The RAF also aims to place post-EFT trainees, on a rolling basis, in roles that maintain flying continuity — minimising skill fade and refresher time and cost."},
+];
+
+/* ======================================================================
+   STATE
+====================================================================== */
+let state = {
+  view:"flash",
+  activeCat:"all",
+  flashIndex:0,
+  showingAnswer:false,
+  mastery:{},
+  quizPool:[],
+  quizIndex:0,
+  quizScore:0,
+  quizAnswered:false,
+  exSub:"course",
+  pipeSub:"common",
+  acSub:"aircraft",
+  openWeek:null,
+};
+
+function cardKey(card){ return card.c+"::"+card.q.slice(0,24); }
+
+/* ---------------- STORAGE ---------------- */
+async function loadMastery(){
+  try{
+    const res = await window.storage.get('miot-mastery', false);
+    if(res && res.value){ state.mastery = JSON.parse(res.value); }
+  }catch(e){ /* no data yet */ }
+}
+async function saveMastery(){
+  try{ await window.storage.set('miot-mastery', JSON.stringify(state.mastery), false); }
+  catch(e){ console.error('save failed', e); }
+}
+
+/* ======================================================================
+   SHARED HELPERS
+====================================================================== */
+function filteredCards(){
+  return state.activeCat==="all" ? CARDS : CARDS.filter(c=>c.c===state.activeCat);
+}
+function filteredQuiz(){
+  return state.activeCat==="all" ? QUIZ : QUIZ.filter(c=>c.c===state.activeCat);
+}
+
+function buildChips(){
+  const row = document.getElementById('chipRow');
+  row.innerHTML = "";
+  const all = document.createElement('div');
+  all.className = 'chip active';
+  all.textContent = 'All Topics';
+  all.dataset.cat = 'all';
+  row.appendChild(all);
+  Object.entries(CATS).forEach(([key,label])=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.textContent = label;
+    chip.dataset.cat = key;
+    row.appendChild(chip);
+  });
+  row.addEventListener('click', (e)=>{
+    if(!e.target.classList.contains('chip')) return;
+    [...row.children].forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active');
+    state.activeCat = e.target.dataset.cat;
+    state.flashIndex = 0;
+    state.showingAnswer = false;
+    renderFlash();
+    resetQuizPool();
+    renderQuiz();
+  });
+}
+
+function buildWeekStrip(){
+  const strip = document.getElementById('weekStrip');
+  strip.innerHTML = "";
+  WEEKS.forEach(wk=>{
+    const w = document.createElement('div');
+    w.className = 'strip-week ' + wk.m;
+    w.title = 'Week '+wk.w+': '+wk.title;
+    w.dataset.week = wk.w;
+    w.addEventListener('click', ()=>{
+      // jump to timeline tab and open that week
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelector('.tab[data-view="timeline"]').classList.add('active');
+      document.querySelectorAll('.view').forEach(sec=>sec.classList.remove('active'));
+      document.getElementById('view-timeline').classList.add('active');
+      document.getElementById('modeReadout').textContent = 'TIMELINE';
+      state.view = 'timeline';
+      state.openWeek = wk.w;
+      renderTimeline();
+      const el = document.querySelector('.week-card[data-week="'+wk.w+'"]');
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    strip.appendChild(w);
+  });
+}
+
+/* ======================================================================
+   FLASHCARDS
+====================================================================== */
+function renderFlash(){
+  const list = filteredCards();
+  const counter = document.getElementById('flashCounter');
+  const flashcard = document.getElementById('flashcard');
+  const tagEl = document.getElementById('flashTag');
+  const faceEl = document.getElementById('flashFace');
+  const contentEl = document.getElementById('flashContent');
+  const noteEl = document.getElementById('masteryNote');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  if(list.length===0){
+    counter.textContent = "";
+    contentEl.textContent = "No cards in this category.";
+    return;
+  }
+  if(state.flashIndex >= list.length) state.flashIndex = 0;
+  if(state.flashIndex < 0) state.flashIndex = list.length-1;
+
+  const card = list[state.flashIndex];
+  counter.textContent = `CARD ${state.flashIndex+1} / ${list.length}`;
+  tagEl.textContent = CATS[card.c];
+  flashcard.classList.toggle('answer', state.showingAnswer);
+  faceEl.textContent = state.showingAnswer ? "ANSWER" : "QUESTION";
+  contentEl.textContent = state.showingAnswer ? card.a : card.q;
+
+  const mkey = cardKey(card);
+  const status = state.mastery[mkey];
+  noteEl.textContent = status==='known' ? "✓ Marked known" : status==='review' ? "⟳ Marked for review" : "Not yet reviewed";
+
+  prevBtn.disabled = list.length<=1;
+  nextBtn.disabled = list.length<=1;
+}
+
+function nextCard(dir){
+  state.flashIndex += dir;
+  state.showingAnswer = false;
+  renderFlash();
+}
+
+/* ======================================================================
+   QUIZ
+====================================================================== */
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function resetQuizPool(){
+  state.quizPool = shuffle(filteredQuiz());
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+}
+function setGauge(pct){
+  const arc = document.getElementById('gaugeArc');
+  const circumference = 235;
+  const offset = circumference - (circumference*Math.max(0,Math.min(100,pct))/100);
+  arc.setAttribute('stroke-dashoffset', offset);
+  document.getElementById('gaugeText').textContent = pct+"%";
+}
+function updateGaugeCurrent(){
+  const denom = state.quizIndex + (state.quizAnswered?1:0);
+  const pct = denom>0 ? Math.round((state.quizScore/denom)*100) : 0;
+  setGauge(pct);
+}
+function updateGaugeFinal(total){
+  const pct = total>0 ? Math.round((state.quizScore/total)*100) : 0;
+  setGauge(pct);
+}
+
+function renderQuiz(){
+  const pool = state.quizPool;
+  const qTag = document.getElementById('quizTag');
+  const qText = document.getElementById('quizQ');
+  const optsWrap = document.getElementById('quizOptions');
+  const progress = document.getElementById('quizProgress');
+  const nextBtn = document.getElementById('quizNextBtn');
+
+  if(pool.length===0){
+    qTag.textContent="";
+    qText.textContent="No quiz questions in this category.";
+    optsWrap.innerHTML="";
+    progress.textContent="";
+    return;
+  }
+  if(state.quizIndex >= pool.length){
+    qTag.textContent = "COMPLETE";
+    qText.textContent = `Quiz finished — final score ${state.quizScore} / ${pool.length}. Press Next to restart.`;
+    optsWrap.innerHTML = "";
+    progress.textContent = `Q ${pool.length} / ${pool.length}`;
+    nextBtn.textContent = "Restart Quiz ▸";
+    updateGaugeFinal(pool.length);
+    return;
+  }
+
+  const q = pool[state.quizIndex];
+  qTag.textContent = CATS[q.c];
+  qText.textContent = q.q;
+  progress.textContent = `Q ${state.quizIndex+1} / ${pool.length}`;
+  nextBtn.textContent = "Next Question ▸";
+  optsWrap.innerHTML = "";
+  state.quizAnswered = false;
+
+  q.o.forEach((opt, idx)=>{
+    const btn = document.createElement('div');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      if(state.quizAnswered) return;
+      state.quizAnswered = true;
+      const options = optsWrap.querySelectorAll('.option');
+      options.forEach(o=>o.classList.add('disabledopt'));
+      if(idx===q.a){
+        btn.classList.add('correct');
+        state.quizScore++;
+      } else {
+        btn.classList.add('wrong');
+        options[q.a].classList.add('correct');
+      }
+      updateGaugeCurrent();
+    });
+    optsWrap.appendChild(btn);
+  });
+  updateGaugeCurrent();
+}
+
+document.getElementById('quizNextBtn').addEventListener('click', ()=>{
+  if(state.quizIndex >= state.quizPool.length){
+    resetQuizPool();
+  } else {
+    state.quizIndex++;
+  }
+  renderQuiz();
+});
+
+/* ======================================================================
+   TIMELINE
+====================================================================== */
+function renderTimeline(){
+  const wrap = document.getElementById('timelineList');
+  wrap.innerHTML = "";
+  MODULES.forEach(mod=>{
+    const heading = document.createElement('div');
+    heading.className = 'module-heading';
+    heading.textContent = mod.name;
+    wrap.appendChild(heading);
+    WEEKS.filter(w=>w.m===mod.key).forEach(wk=>{
+      const card = document.createElement('div');
+      card.className = 'week-card';
+      card.dataset.week = wk.w;
+      if(state.openWeek===wk.w) card.classList.add('open');
+      card.innerHTML = `
+        <div class="week-num">${wk.w}<span>WEEK</span></div>
+        <div class="week-body">
+          <h4>${wk.title}</h4>
+          <p class="short">${wk.short}</p>
+          <p>${wk.detail}</p>
+        </div>`;
+      card.addEventListener('click', ()=>{
+        const isOpen = card.classList.contains('open');
+        wrap.querySelectorAll('.week-card').forEach(c=>c.classList.remove('open'));
+        if(!isOpen){ card.classList.add('open'); state.openWeek = wk.w; }
+        else { state.openWeek = null; }
+      });
+      wrap.appendChild(card);
+    });
+  });
+}
+
+/* ======================================================================
+   EXERCISES & OPS
+====================================================================== */
+function renderExercises(){
+  const wrap = document.getElementById('exList');
+  wrap.innerHTML = "";
+  let data, mode;
+  if(state.exSub==="course"){ data = MIOT_EX; mode="course"; }
+  else if(state.exSub==="ops"){ data = OPS; mode="ops"; }
+  else if(state.exSub==="nato"){ data = NATO_OPS; mode="tag"; }
+  else { data = INTL_EX; mode="tag"; }
+
+  data.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'ex-card';
+    if(mode==="course"){
+      card.innerHTML = `
+        <div class="ex-head"><h4>${item.name}</h4><span class="ex-meta">${item.when}</span></div>
+        <p><span class="label">Duration:</span> ${item.length} &nbsp;·&nbsp; <span class="label">Setting:</span> ${item.loc}</p>
+        <p><span class="label">What you do:</span> ${item.what}</p>
+        <p><span class="label">What you learn:</span> ${item.learn}</p>`;
+    } else {
+      card.innerHTML = `
+        <div class="ex-head"><h4>${item.name}</h4><span class="ex-meta">${item.tag}</span></div>
+        <p>${item.what}</p>`;
+    }
+    wrap.appendChild(card);
+  });
+}
+document.getElementById('exSubnav').addEventListener('click', (e)=>{
+  if(!e.target.classList.contains('subtab')) return;
+  document.querySelectorAll('#exSubnav .subtab').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  state.exSub = e.target.dataset.sub;
+  renderExercises();
+});
+
+/* ======================================================================
+   PIPELINES
+====================================================================== */
+function buildPipeSubnav(){
+  const nav = document.getElementById('pipeSubnav');
+  nav.innerHTML = "";
+  Object.entries(PIPELINES).forEach(([key,val])=>{
+    const btn = document.createElement('button');
+    btn.className = 'subtab' + (key===state.pipeSub ? ' active':'');
+    btn.textContent = val.label;
+    btn.dataset.sub = key;
+    nav.appendChild(btn);
+  });
+  nav.addEventListener('click', (e)=>{
+    if(!e.target.classList.contains('subtab')) return;
+    nav.querySelectorAll('.subtab').forEach(t=>t.classList.remove('active'));
+    e.target.classList.add('active');
+    state.pipeSub = e.target.dataset.sub;
+    renderPipeline();
+  });
+}
+function renderPipeline(){
+  const wrap = document.getElementById('pipeList');
+  wrap.innerHTML = "";
+  const pipe = PIPELINES[state.pipeSub];
+  const stepper = document.createElement('div');
+  stepper.className = 'stepper';
+  pipe.steps.forEach(s=>{
+    const step = document.createElement('div');
+    step.className = 'step';
+    step.innerHTML = `<h4>${s.step}</h4><div class="meta">${s.meta}</div><p>${s.detail}</p>`;
+    stepper.appendChild(step);
+  });
+  wrap.appendChild(stepper);
+  if(state.pipeSub!=="common" && state.pipeSub!=="rpas"){
+    const note = document.createElement('p');
+    note.className = 'mastery-note';
+    note.style.marginTop = '10px';
+    note.textContent = "Preceded by the Pre-Streaming (Common) stage — aviation medicine, centrifuge, CRM, survival, MAGS and EFT — before this pipeline begins.";
+    wrap.appendChild(note);
+  }
+}
+
+/* ======================================================================
+   AIRCRAFT & BASES
+====================================================================== */
+function renderAircraftList(){
+  const wrap = document.getElementById('acList');
+  wrap.innerHTML = "";
+  const forces = [...new Set(AIRCRAFT.map(a=>a.force))];
+  forces.forEach(force=>{
+    const h = document.createElement('div');
+    h.className = 'force-heading';
+    h.textContent = force;
+    wrap.appendChild(h);
+    AIRCRAFT.filter(a=>a.force===force).forEach(a=>{
+      const card = document.createElement('div');
+      card.className = 'aircraft-card';
+      card.innerHTML = `
+        <div class="aircraft-head"><h4>${a.name}</h4><span class="aircraft-qty">${a.qty}</span></div>
+        <div class="aircraft-grid">
+          <div><span>Role</span>${a.role}</div>
+          <div><span>Squadrons / Base</span>${a.sqns}</div>
+          <div><span>OCU</span>${a.ocu}</div>
+        </div>`;
+      wrap.appendChild(card);
+    });
+  });
+}
+function renderTrainerList(){
+  const wrap = document.getElementById('acList');
+  wrap.innerHTML = "";
+  const h = document.createElement('div');
+  h.className = 'force-heading';
+  h.textContent = "Training Aircraft (Phase 2)";
+  wrap.appendChild(h);
+  TRAINER_AIRCRAFT.forEach(a=>{
+    const card = document.createElement('div');
+    card.className = 'aircraft-card';
+    card.innerHTML = `
+      <div class="aircraft-head"><h4>${a.name}</h4></div>
+      <div class="aircraft-grid">
+        <div><span>Role</span>${a.role}</div>
+        <div><span>Used In</span>${a.used}</div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+}
+function renderStationsList(){
+  const wrap = document.getElementById('acList');
+  wrap.innerHTML = "";
+  ["Overseas","Domestic"].forEach(region=>{
+    const h = document.createElement('div');
+    h.className = 'force-heading';
+    h.textContent = region + " Stations";
+    wrap.appendChild(h);
+    STATIONS.filter(s=>s.region===region).forEach(s=>{
+      const entry = document.createElement('div');
+      entry.className = 'ref-entry';
+      entry.innerHTML = `<h4>${s.name}</h4><p>${s.detail}</p>`;
+      wrap.appendChild(entry);
+    });
+  });
+}
+function renderAircraftTab(){
+  if(state.acSub==="aircraft") renderAircraftList();
+  else if(state.acSub==="training") renderTrainerList();
+  else renderStationsList();
+}
+document.getElementById('acSubnav').addEventListener('click', (e)=>{
+  if(!e.target.classList.contains('subtab')) return;
+  document.querySelectorAll('#acSubnav .subtab').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  state.acSub = e.target.dataset.sub;
+  renderAircraftTab();
+});
+
+/* ======================================================================
+   AIR POWER & ROLE
+====================================================================== */
+let apSub = "characteristics";
+function renderAirPower(){
+  const wrap = document.getElementById('apList');
+  wrap.innerHTML = "";
+  if(apSub==="characteristics"){
+    const intro = document.createElement('p');
+    intro.className = 'mastery-note';
+    intro.style.marginBottom = '14px';
+    intro.textContent = AIR_DEFINITION;
+    wrap.appendChild(intro);
+    AIR_CHARACTERISTICS.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `<div class="ex-head"><h4>${item.name}</h4></div><p>${item.detail}</p>`;
+      wrap.appendChild(card);
+    });
+  } else if(apSub==="limitations"){
+    AIR_LIMITATIONS.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `<div class="ex-head"><h4>${item.name}</h4></div><p>${item.detail}</p>`;
+      wrap.appendChild(card);
+    });
+  } else if(apSub==="roles"){
+    AIR_ROLES.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `<div class="ex-head"><h4>${item.name}</h4></div><p>${item.detail}</p>`;
+      wrap.appendChild(card);
+    });
+  } else {
+    RAF_ROLE.forEach(item=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `<div class="ex-head"><h4>${item.name}</h4></div><p>${item.detail}</p>`;
+      wrap.appendChild(card);
+    });
+  }
+}
+document.getElementById('apSubnav').addEventListener('click', (e)=>{
+  if(!e.target.classList.contains('subtab')) return;
+  document.querySelectorAll('#apSubnav .subtab').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  apSub = e.target.dataset.sub;
+  renderAirPower();
+});
+
+/* ======================================================================
+   REFERENCE (all flashcard facts, searchable by chip filter)
+====================================================================== */
+function renderRef(){
+  const wrap = document.getElementById('refList');
+  wrap.innerHTML = "";
+  const list = filteredCards();
+  if(list.length===0){
+    wrap.innerHTML = '<div class="empty-msg">No entries in this category.</div>';
+    return;
+  }
+  list.forEach(card=>{
+    const div = document.createElement('div');
+    div.className = 'ref-entry';
+    div.innerHTML = `<h4>${CATS[card.c]}</h4><p><strong>${card.q}</strong><br>${card.a}</p>`;
+    wrap.appendChild(div);
+  });
+}
+
+/* ======================================================================
+   NAV
+====================================================================== */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const v = tab.dataset.view;
+    state.view = v;
+    document.querySelectorAll('.view').forEach(sec=>sec.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+    document.getElementById('modeReadout').textContent = v.toUpperCase();
+    if(v==='ref') renderRef();
+    if(v==='quiz' && state.quizPool.length===0) resetQuizPool();
+    if(v==='quiz') renderQuiz();
+    if(v==='flash') renderFlash();
+    if(v==='timeline') renderTimeline();
+    if(v==='exercises') renderExercises();
+    if(v==='pipelines') renderPipeline();
+    if(v==='aircraft') renderAircraftTab();
+    if(v==='airpower') renderAirPower();
+  });
+});
+
+document.getElementById('flipBtn').addEventListener('click', ()=>{
+  state.showingAnswer = !state.showingAnswer;
+  renderFlash();
+});
+document.getElementById('flashcard').addEventListener('click', ()=>{
+  state.showingAnswer = !state.showingAnswer;
+  renderFlash();
+});
+document.getElementById('prevBtn').addEventListener('click', (e)=>{ e.stopPropagation(); nextCard(-1); });
+document.getElementById('nextBtn').addEventListener('click', (e)=>{ e.stopPropagation(); nextCard(1); });
+
+document.getElementById('knowBtn').addEventListener('click', async ()=>{
+  const list = filteredCards();
+  const card = list[state.flashIndex];
+  state.mastery[cardKey(card)] = 'known';
+  await saveMastery();
+  renderFlash();
+  nextCard(1);
+});
+document.getElementById('reviewBtn').addEventListener('click', async ()=>{
+  const list = filteredCards();
+  const card = list[state.flashIndex];
+  state.mastery[cardKey(card)] = 'review';
+  await saveMastery();
+  renderFlash();
+  nextCard(1);
+});
+
+/* ======================================================================
+   START
+====================================================================== */
+(async function init(){
+  buildChips();
+  buildWeekStrip();
+  buildPipeSubnav();
+  await loadMastery();
+  resetQuizPool();
+  renderFlash();
+})();
+</script>
+</body>
+</html>
