@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — OASC Revision</title>
+<meta name="description" content="What OASC Revision is, who it's for, and an important disclaimer about its independence from the RAF and MOD.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="mini-header">
+    <a class="brand" href="index.html">OASC Revision</a>
+    <a class="back-link" href="index.html">← Back to the app</a>
+  </div>
+
+  <div class="page-wrap">
+    <h1>About</h1>
+
+    <p>OASC Revision is a free revision tool covering RAF Cranwell's Military Initial Officer Training (MIOT) course and the wider knowledge areas tested at the Officer and Aircrew Selection Centre (OASC) — flashcards, quizzes, a week-by-week course timeline, the major in-course exercises, Phase 2/3 training pipelines, and a reference for RAF aircraft, stations and operations.</p>
+
+    <p>It was built to make that material easier to revise on the move — on a phone between commitments, or on a laptop the night before an interview — rather than re-reading a long set of notes from the top every time.</p>
+
+    <h2>Important disclaimer</h2>
+    <div class="callout">
+      OASC Revision is an independent, unofficial revision aid. It is <strong>not produced, endorsed, reviewed, or affiliated with the Royal Air Force, the UK Ministry of Defence, RAF Cranwell, or the Officer and Aircrew Selection Centre</strong> in any way. Any resemblance to official terminology, exercise names, or station names reflects publicly known facts about the course, used descriptively for educational purposes only.
+    </div>
+
+    <p>Course structures, exercise names, timings and postings change over time. Nothing here should be treated as an authoritative or current statement of RAF policy, and candidates should always confirm details with their official sources — the RAF's own recruitment materials, their AFCO, or their chain of command — rather than relying solely on this site.</p>
+
+    <h2>Accuracy</h2>
+    <p>Content is drawn together from publicly available information and personal preparation notes, and is provided "as is" for revision purposes. While care has been taken, errors are possible; see our <a href="terms.html">Terms &amp; Conditions</a> for the full disclaimer.</p>
+
+    <h2>Your data</h2>
+    <p>Flashcard progress is stored against your account only, and isn't visible to anyone else. See the <a href="privacy.html">Privacy Policy</a> and <a href="cookie-policy.html">Cookie Policy</a> for details.</p>
+  </div>
+
+  <div class="page-wrap">
+    <footer>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button type="button" id="cookieSettingsLink" class="footer-link-btn">Cookie Settings</button>
+      </div>
+      <div class="footer-copy">OASC REVISION TOOL — flashcard progress is stored to your account only and is never shared with other users.</div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p>We use a small amount of storage to remember your flashcard progress. Once Google AdSense is switched on, ads will be shown to everyone regardless — this banner only controls whether they're personalised to you. Accept everything, reject non-essential storage, or choose exactly what's on.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn" id="cookieManageBtn">Manage Preferences</button>
+      <button type="button" class="btn red" id="cookieRejectBtn">Reject Non-Essential</button>
+      <button type="button" class="btn primary" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay">
+    <div class="cookie-modal" role="dialog" aria-label="Cookie preferences">
+      <h3>Cookie Preferences</h3>
+      <div class="cookie-row">
+        <div><strong>Strictly Necessary</strong><p>Required for the site to function (e.g. remembering this preference itself). Always on.</p></div>
+        <span class="cookie-toggle-fixed">ON</span>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Functional</strong><p>Saves your flashcard "Know It" / "Needs Review" progress between visits.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleFunctional"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Ad Personalisation</strong><p>Ads are shown to everyone either way once AdSense is switched on. This only controls whether they're personalised to you, or generic/non-personalised.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleAdvertising"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-modal-actions">
+        <button type="button" class="btn" id="cookieModalClose">Cancel</button>
+        <button type="button" class="btn primary" id="cookieModalSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      OASC.initCookieConsent().catch(function(e){
+        console.error('cookie consent init failed', e);
+        var el = document.getElementById('cookieBanner');
+        if (el) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

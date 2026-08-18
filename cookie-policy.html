@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Policy — OASC Revision</title>
+<meta name="description" content="What cookies and local storage OASC Revision uses, and how to control them.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="mini-header">
+    <a class="brand" href="index.html">OASC Revision</a>
+    <a class="back-link" href="index.html">← Back to the app</a>
+  </div>
+
+  <div class="page-wrap">
+    <h1>Cookie Policy</h1>
+    <p class="updated">Last updated: [add date before publishing]</p>
+
+    <p>This page explains the cookies and similar storage technologies OASC Revision uses, in plain language. You can change your choices at any time using the <strong>Cookie Settings</strong> button in the footer of any page.</p>
+
+    <h2>The three categories we use</h2>
+
+    <table style="width:100%;border-collapse:collapse;margin-top:10px;">
+      <thead>
+        <tr style="text-align:left;border-bottom:1px solid rgba(238,231,216,0.2);">
+          <th style="padding:8px 8px 8px 0;font-family:'Oswald',sans-serif;font-size:13px;color:#b08d57;text-transform:uppercase;">Category</th>
+          <th style="padding:8px;font-family:'Oswald',sans-serif;font-size:13px;color:#b08d57;text-transform:uppercase;">Purpose</th>
+          <th style="padding:8px;font-family:'Oswald',sans-serif;font-size:13px;color:#b08d57;text-transform:uppercase;">Can you turn it off?</th>
+        </tr>
+      </thead>
+      <tbody style="font-size:13.5px;">
+        <tr style="border-bottom:1px solid rgba(238,231,216,0.1);">
+          <td style="padding:10px 8px 10px 0;"><strong>Strictly Necessary</strong></td>
+          <td style="padding:10px 8px;">Remembers the cookie choice itself, so we don't ask you every time.</td>
+          <td style="padding:10px 8px;">No — required for the site to work as intended.</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(238,231,216,0.1);">
+          <td style="padding:10px 8px 10px 0;"><strong>Functional</strong></td>
+          <td style="padding:10px 8px;">Saves which flashcards you've marked "Know It" or "Needs Review", so your progress is there next time.</td>
+          <td style="padding:10px 8px;">Yes — if turned off, your progress won't be remembered between visits.</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 8px 10px 0;"><strong>Ad Personalisation</strong></td>
+          <td style="padding:10px 8px;">Once Google AdSense is switched on, this decides whether the ads you see are personalised to you or generic/non-personalised. <strong>Ads are shown to every visitor either way</strong> — this setting never turns ads off entirely.</td>
+          <td style="padding:10px 8px;">Yes — declining just means you'll see non-personalised ads instead of personalised ones, once ads are live.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Current status:</strong> Google AdSense is not yet active on this site. No advertising cookies are set at the moment, regardless of your preference. This policy — and the consent choice you make now — is ready for when ads are switched on. Once they are, every visitor will see ads; this setting only ever changes whether those ads are personalised, not whether they appear.
+    </div>
+
+    <h2>How your choice is stored</h2>
+    <p>Your preference is itself saved using the "Strictly Necessary" storage described above — either to your account (if you're using the site as an installed/logged-in app) or, once this site is hosted on its own domain, in your browser's local storage. It is not a tracking cookie and is not shared with anyone.</p>
+
+    <h2>Third-party services used regardless of your ad preference</h2>
+    <p>This site loads fonts from Google Fonts. Google Fonts does not set cookies, but your browser does make a request to Google's servers to fetch the font files, which — like any web request — includes your IP address. See <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts' own privacy FAQ</a> for details.</p>
+
+    <h2>Once advertising is switched on</h2>
+    <p>When Google AdSense is enabled, it and its partners may set cookies to serve and measure adverts, including based on your visits to this and other sites. You'll be able to opt out of personalised ads at any time via the Cookie Settings button, or directly through <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google's Ads Settings</a> or <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">aboutads.info</a>.</p>
+
+    <h2>Changing your mind</h2>
+    <p>Click <strong>Cookie Settings</strong> in the footer of any page at any time to review or change your preferences.</p>
+
+    <h2>Questions</h2>
+    <p>See our <a href="contact.html">Contact</a> page.</p>
+  </div>
+
+  <div class="page-wrap">
+    <footer>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button type="button" id="cookieSettingsLink" class="footer-link-btn">Cookie Settings</button>
+      </div>
+      <div class="footer-copy">OASC REVISION TOOL — flashcard progress is stored to your account only and is never shared with other users.</div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p>We use a small amount of storage to remember your flashcard progress. Once Google AdSense is switched on, ads will be shown to everyone regardless — this banner only controls whether they're personalised to you. Accept everything, reject non-essential storage, or choose exactly what's on.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn" id="cookieManageBtn">Manage Preferences</button>
+      <button type="button" class="btn red" id="cookieRejectBtn">Reject Non-Essential</button>
+      <button type="button" class="btn primary" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay">
+    <div class="cookie-modal" role="dialog" aria-label="Cookie preferences">
+      <h3>Cookie Preferences</h3>
+      <div class="cookie-row">
+        <div><strong>Strictly Necessary</strong><p>Required for the site to function (e.g. remembering this preference itself). Always on.</p></div>
+        <span class="cookie-toggle-fixed">ON</span>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Functional</strong><p>Saves your flashcard "Know It" / "Needs Review" progress between visits.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleFunctional"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Ad Personalisation</strong><p>Ads are shown to everyone either way once AdSense is switched on. This only controls whether they're personalised to you, or generic/non-personalised.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleAdvertising"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-modal-actions">
+        <button type="button" class="btn" id="cookieModalClose">Cancel</button>
+        <button type="button" class="btn primary" id="cookieModalSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      OASC.initCookieConsent().catch(function(e){
+        console.error('cookie consent init failed', e);
+        var el = document.getElementById('cookieBanner');
+        if (el) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

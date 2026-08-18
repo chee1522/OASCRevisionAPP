@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — OASC Revision</title>
+<meta name="description" content="How to get in touch about OASC Revision.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="mini-header">
+    <a class="brand" href="index.html">OASC Revision</a>
+    <a class="back-link" href="index.html">← Back to the app</a>
+  </div>
+
+  <div class="page-wrap">
+    <h1>Contact</h1>
+
+    <p>Spotted an error in the material, have a question about how the site works, a privacy/data request, or feedback? Get in touch below.</p>
+
+    <div class="contact-card">
+      <h3>General &amp; content queries</h3>
+      <p>Email: <a href="mailto:[email protected]">[add your contact email here]</a></p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Privacy &amp; data requests</h3>
+      <p>To ask what data is held about you, or to request it be deleted, email: <a href="mailto:[email protected]">[add your contact email here]</a></p>
+    </div>
+
+    <h2>Not an official RAF contact point</h2>
+    <div class="callout">
+      This site is unaffiliated with the Royal Air Force, the Ministry of Defence, or the Officer and Aircrew Selection Centre (see our <a href="about.html">About</a> page). For genuine recruitment, application or selection queries, please contact your Armed Forces Careers Office (AFCO) or the official RAF recruitment channels directly — messages sent here won't reach anyone in a position to help with your application.
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <footer>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button type="button" id="cookieSettingsLink" class="footer-link-btn">Cookie Settings</button>
+      </div>
+      <div class="footer-copy">OASC REVISION TOOL — flashcard progress is stored to your account only and is never shared with other users.</div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p>We use a small amount of storage to remember your flashcard progress. Once Google AdSense is switched on, ads will be shown to everyone regardless — this banner only controls whether they're personalised to you. Accept everything, reject non-essential storage, or choose exactly what's on.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn" id="cookieManageBtn">Manage Preferences</button>
+      <button type="button" class="btn red" id="cookieRejectBtn">Reject Non-Essential</button>
+      <button type="button" class="btn primary" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay">
+    <div class="cookie-modal" role="dialog" aria-label="Cookie preferences">
+      <h3>Cookie Preferences</h3>
+      <div class="cookie-row">
+        <div><strong>Strictly Necessary</strong><p>Required for the site to function (e.g. remembering this preference itself). Always on.</p></div>
+        <span class="cookie-toggle-fixed">ON</span>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Functional</strong><p>Saves your flashcard "Know It" / "Needs Review" progress between visits.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleFunctional"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Ad Personalisation</strong><p>Ads are shown to everyone either way once AdSense is switched on. This only controls whether they're personalised to you, or generic/non-personalised.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleAdvertising"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-modal-actions">
+        <button type="button" class="btn" id="cookieModalClose">Cancel</button>
+        <button type="button" class="btn primary" id="cookieModalSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      OASC.initCookieConsent().catch(function(e){
+        console.error('cookie consent init failed', e);
+        var el = document.getElementById('cookieBanner');
+        if (el) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

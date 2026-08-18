@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms &amp; Conditions — OASC Revision</title>
+<meta name="description" content="Terms and conditions for using OASC Revision.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="mini-header">
+    <a class="brand" href="index.html">OASC Revision</a>
+    <a class="back-link" href="index.html">← Back to the app</a>
+  </div>
+
+  <div class="page-wrap">
+    <h1>Terms &amp; Conditions</h1>
+    <p class="updated">Last updated: [add date before publishing]</p>
+
+    <p>Please read these terms before using OASC Revision (“the site”). By using the site, you agree to them.</p>
+
+    <h2>1. What this site is</h2>
+    <p>OASC Revision is a free, independent revision tool for RAF Cranwell Officer Training (MIOT) and OASC preparation. It is not affiliated with, endorsed by, or connected to the Royal Air Force, the UK Ministry of Defence, or the Officer and Aircrew Selection Centre — see our <a href="about.html">About</a> page.</p>
+
+    <h2>2. No warranty / accuracy disclaimer</h2>
+    <p>Content is provided "as is", for general revision purposes only, without warranty of any kind, express or implied. Course structures, exercise names, aircraft numbers, station roles and similar details change over time and may be inaccurate, incomplete, or out of date. Nothing on this site should be relied upon as an authoritative or current statement of RAF policy or procedure. You are responsible for verifying anything important against official sources.</p>
+
+    <h2>3. No liability</h2>
+    <p>To the fullest extent permitted by law, we accept no liability for any loss or damage arising from your use of, or reliance on, this site or its content — including, without limitation, any effect on the outcome of an application, interview, or selection process.</p>
+
+    <h2>4. Your account data</h2>
+    <p>If you use the flashcard "Know It" / "Needs Review" tracking, that progress is stored against your account and used only to personalise your experience of the site. See our <a href="privacy.html">Privacy Policy</a> for details. You may request its deletion at any time — see <a href="contact.html">Contact</a>.</p>
+
+    <h2>5. Acceptable use</h2>
+    <p>You agree not to misuse the site — for example, by attempting to disrupt it, scrape it at disruptive volume, or use it to distribute unlawful content.</p>
+
+    <h2>6. Intellectual property</h2>
+    <p>The site's design, code, and original written material are the property of the site operator. Publicly known facts referenced about RAF training and operations are used descriptively and do not imply any endorsement by, or affiliation with, the RAF or MOD.</p>
+
+    <h2>7. Advertising</h2>
+    <p>This site may display advertisements served by Google AdSense. Ads are only shown in line with the cookie preferences you set — see our <a href="cookie-policy.html">Cookie Policy</a>. We are not responsible for the content of third-party advertisements.</p>
+
+    <h2>8. Changes to these terms</h2>
+    <p>These terms may be updated from time to time; continued use of the site after a change constitutes acceptance of the updated terms.</p>
+
+    <h2>9. Governing law</h2>
+    <p>[Add your governing law/jurisdiction here, e.g. "These terms are governed by the laws of England and Wales."]</p>
+
+    <h2>10. Contact</h2>
+    <p>Questions about these terms? See our <a href="contact.html">Contact</a> page.</p>
+  </div>
+
+  <div class="page-wrap">
+    <footer>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button type="button" id="cookieSettingsLink" class="footer-link-btn">Cookie Settings</button>
+      </div>
+      <div class="footer-copy">OASC REVISION TOOL — flashcard progress is stored to your account only and is never shared with other users.</div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p>We use a small amount of storage to remember your flashcard progress. Once Google AdSense is switched on, ads will be shown to everyone regardless — this banner only controls whether they're personalised to you. Accept everything, reject non-essential storage, or choose exactly what's on.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn" id="cookieManageBtn">Manage Preferences</button>
+      <button type="button" class="btn red" id="cookieRejectBtn">Reject Non-Essential</button>
+      <button type="button" class="btn primary" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay">
+    <div class="cookie-modal" role="dialog" aria-label="Cookie preferences">
+      <h3>Cookie Preferences</h3>
+      <div class="cookie-row">
+        <div><strong>Strictly Necessary</strong><p>Required for the site to function (e.g. remembering this preference itself). Always on.</p></div>
+        <span class="cookie-toggle-fixed">ON</span>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Functional</strong><p>Saves your flashcard "Know It" / "Needs Review" progress between visits.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleFunctional"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Ad Personalisation</strong><p>Ads are shown to everyone either way once AdSense is switched on. This only controls whether they're personalised to you, or generic/non-personalised.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleAdvertising"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-modal-actions">
+        <button type="button" class="btn" id="cookieModalClose">Cancel</button>
+        <button type="button" class="btn primary" id="cookieModalSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      OASC.initCookieConsent().catch(function(e){
+        console.error('cookie consent init failed', e);
+        var el = document.getElementById('cookieBanner');
+        if (el) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

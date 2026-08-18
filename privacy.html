@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — OASC Revision</title>
+<meta name="description" content="What data OASC Revision collects and how it's used.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="mini-header">
+    <a class="brand" href="index.html">OASC Revision</a>
+    <a class="back-link" href="index.html">← Back to the app</a>
+  </div>
+
+  <div class="page-wrap">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: [add date before publishing]</p>
+
+    <p>This page explains what information OASC Revision ("the site", "we") collects and how it is used. Please fill in the [bracketed] placeholders (contact email, date, jurisdiction) before publishing.</p>
+
+    <h2>What we store, and why</h2>
+    <p>The only personal data this site stores is your flashcard progress — which cards you've marked "Know It" or "Needs Review" — so it's there next time you visit. This is stored against your account, is used only to personalise your experience of the site, and is never shared with other users or any third party.</p>
+    <p>This only happens if you've said yes to "Functional" storage in the cookie banner or the Cookie Settings panel — see our <a href="cookie-policy.html">Cookie Policy</a> for the full breakdown.</p>
+
+    <h2>Advertising (Google AdSense)</h2>
+    <p>This site is built to support Google AdSense, but <strong>AdSense is not yet active</strong>. Once it is switched on, the plan is:</p>
+    <ul>
+      <li>Ads will be shown to every visitor, regardless of their cookie choice — declining a preference below never means seeing no ads at all.</li>
+      <li>If you've given "Ad Personalisation" consent in the Cookie Settings panel, Google and its partners may use cookies to personalise ads based on your visits to this or other websites.</li>
+      <li>If you haven't, you'll instead be served non-personalised ads, which may still use a limited form of cookie for basic functions like frequency capping and fraud prevention, but not for interest-based targeting.</li>
+      <li>You can change this choice at any time via Cookie Settings in the footer, or directly through <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google's Ads Settings</a> or <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">aboutads.info</a>.</li>
+    </ul>
+
+    <h2>Analytics</h2>
+    <p>[If you add Google Analytics or similar in future, describe what it tracks here — e.g. anonymised page views and session duration, no personally identifiable information — and add it as its own category in the cookie consent panel.]</p>
+
+    <h2>Other third-party requests</h2>
+    <p>This site loads fonts from Google Fonts, which involves a request to Google's servers (and therefore your IP address) but does not set cookies. See <a href="cookie-policy.html">Cookie Policy</a> for more detail.</p>
+
+    <h2>Children's privacy</h2>
+    <p>This site does not knowingly collect personal information from children under 13 (or the relevant age in your jurisdiction).</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask what data is held about you, or request its deletion, at any time — see <a href="contact.html">Contact</a>. You can also withdraw consent for Functional or Advertising storage at any time via Cookie Settings in the footer.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy from time to time; the "Last updated" date at the top will always reflect the latest version.</p>
+
+    <h2>Contact</h2>
+    <p>See our <a href="contact.html">Contact</a> page for how to reach us about privacy matters.</p>
+  </div>
+
+  <div class="page-wrap">
+    <footer>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <button type="button" id="cookieSettingsLink" class="footer-link-btn">Cookie Settings</button>
+      </div>
+      <div class="footer-copy">OASC REVISION TOOL — flashcard progress is stored to your account only and is never shared with other users.</div>
+    </footer>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p>We use a small amount of storage to remember your flashcard progress. Once Google AdSense is switched on, ads will be shown to everyone regardless — this banner only controls whether they're personalised to you. Accept everything, reject non-essential storage, or choose exactly what's on.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn" id="cookieManageBtn">Manage Preferences</button>
+      <button type="button" class="btn red" id="cookieRejectBtn">Reject Non-Essential</button>
+      <button type="button" class="btn primary" id="cookieAcceptBtn">Accept All</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="cookie-modal-overlay" id="cookieModalOverlay">
+    <div class="cookie-modal" role="dialog" aria-label="Cookie preferences">
+      <h3>Cookie Preferences</h3>
+      <div class="cookie-row">
+        <div><strong>Strictly Necessary</strong><p>Required for the site to function (e.g. remembering this preference itself). Always on.</p></div>
+        <span class="cookie-toggle-fixed">ON</span>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Functional</strong><p>Saves your flashcard "Know It" / "Needs Review" progress between visits.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleFunctional"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-row">
+        <div><strong>Ad Personalisation</strong><p>Ads are shown to everyone either way once AdSense is switched on. This only controls whether they're personalised to you, or generic/non-personalised.</p></div>
+        <label class="cookie-toggle"><input type="checkbox" id="toggleAdvertising"><span class="cookie-toggle-track"></span></label>
+      </div>
+      <div class="cookie-modal-actions">
+        <button type="button" class="btn" id="cookieModalClose">Cancel</button>
+        <button type="button" class="btn primary" id="cookieModalSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cookie-consent.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      OASC.initCookieConsent().catch(function(e){
+        console.error('cookie consent init failed', e);
+        var el = document.getElementById('cookieBanner');
+        if (el) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>

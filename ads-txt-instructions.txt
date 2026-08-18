@@ -1,0 +1,76 @@
+HOW TO TURN ON GOOGLE ADSENSE ON THIS SITE
+===========================================
+
+This site is structured so AdSense can be switched on later without
+restructuring anything. Steps, in order:
+
+1. HOST THE SITE ON A REAL DOMAIN
+   AdSense will not review a site that isn't live on the public internet.
+   Free/cheap options that work well for a static site like this one:
+     - GitHub Pages (free)
+     - Netlify (free tier)
+     - Vercel (free tier)
+     - Any standard web host, pointed at this folder
+
+2. APPLY FOR AN ADSENSE ACCOUNT
+   Go to https://www.google.com/adsense and apply using your live domain.
+   You will need:
+     - The live URL (not a preview/artifact link)
+     - A privacy policy page — privacy.html is already included; fill in
+       the [bracketed] placeholders (contact email, date, analytics section)
+       before you submit.
+     - Original content, which this site already has.
+
+3. GET YOUR PUBLISHER ID
+   Once approved, Google gives you a snippet like:
+
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      crossorigin="anonymous"></script>
+
+   Paste it into index.html where the commented-out placeholder already
+   says "GOOGLE ADSENSE — not yet active" (near the top of the <head>).
+   This script should load for every visitor — don't gate the script tag
+   itself behind consent, or nobody sees any ads at all.
+
+   IMPORTANT — ads vs. personalisation are two different things:
+   The site's cookie consent system (cookie-consent.js, and the
+   "Ad Personalisation" toggle in the Cookie Settings modal) is designed
+   so that EVERYONE sees ads once AdSense is live — the toggle only
+   controls whether ads are personalised or not:
+
+     - If the visitor has NOT given ad-personalisation consent, request
+       non-personalised ads by setting this before your ad calls:
+         (adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+     - If they HAVE given consent, leave that line out (or set it to 0) so
+       AdSense serves normal personalised ads.
+
+   index.html already has a stub function called applyAdvertisingConsent()
+   that's called automatically every time consent changes — put the
+   requestNonPersonalizedAds logic there, driven by hasAdvertisingConsent().
+   This is exactly Google's own recommended pattern for showing ads to
+   everyone while still respecting a personalisation opt-out — see
+   https://support.google.com/adsense/answer/9007336 for their docs on
+   non-personalised ads.
+
+4. CREATE YOUR REAL ads.txt FILE
+   In the site root (next to index.html), create a file literally named
+   "ads.txt" (not this one) containing the line Google gives you, e.g.:
+
+     google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+
+   This must be reachable at https://yourdomain.com/ads.txt exactly —
+   AdSense checks for it automatically and will flag the account without it.
+
+5. UPDATE THE PLACEHOLDER URLS
+   Before publishing, replace "https://example.com/" with your real domain in:
+     - index.html   (the <link rel="canonical"> tag)
+     - robots.txt   (the Sitemap: line)
+     - sitemap.xml  (both <loc> entries)
+
+6. (OPTIONAL) EU/UK CONSENT
+   If you expect visitors from the UK or EU, Google requires a consent
+   management platform (CMP) for personalised ads under their EU User
+   Consent Policy. Google's own "Funding Choices" tool is the simplest
+   way to add this — see https://fundingchoices.google.com.
+
+That's it — no other changes to the app itself are needed.
